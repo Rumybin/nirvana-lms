@@ -69,14 +69,16 @@ The answer key never reaches the browser before someone answers. Sessions are ra
 
 `vercel.json` runs both parts on one address.
 
-1. Create a Postgres database. On Supabase, copy the address of the **transaction pooler** (port 6543).
+1. Create a Postgres database in Singapore. On Supabase, copy the address of the **transaction pooler** (port 6543).
 2. Import this repository in Vercel and set the variables below.
 3. Deploy. The tables and the sample are created at the first start.
 
 | Variable | Meaning |
 | --- | --- |
-| `DATABASE_URL` | The address of the database |
+| `DATABASE_URL` | The address of the database. `POSTGRES_URL` works too, which is the name the Supabase integration of Vercel uses |
 | `OWNER_CODE` | Optional, 20 characters or more. Turns a sample copy into a workspace that stays |
+
+A free Supabase project pauses after a week without use, so `vercel.json` asks for `/api/health` once a day.
 
 It also runs as one program on a server of your own. `WEB_DIR` lets the API serve the built pages:
 

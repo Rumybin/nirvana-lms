@@ -26,6 +26,10 @@ func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
 	if err != nil {
 		return nil, errors.New("the database address is not valid")
 	}
+	// Addresses copied from a hosting panel carry notes for other tools, and Postgres refuses those.
+	for _, note := range []string{"supa", "pgbouncer", "connection_limit"} {
+		delete(cfg.ConnConfig.RuntimeParams, note)
+	}
 	cfg.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeExec
 	cfg.ConnConfig.StatementCacheCapacity = 0
 	cfg.ConnConfig.DescriptionCacheCapacity = 0

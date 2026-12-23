@@ -36,7 +36,7 @@ func TestMain(m *testing.M) {
 			return 1
 		}
 		defer stop()
-		if db, err = store.Open(ctx, url); err != nil {
+		if db, err = store.Open(ctx, url+"&pgbouncer=true"); err != nil {
 			fmt.Println(err)
 			return 1
 		}

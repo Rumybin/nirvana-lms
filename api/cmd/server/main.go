@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"log/slog"
@@ -30,7 +31,7 @@ func run() error {
 	if owner != "" && len(owner) < 20 {
 		return errors.New("OWNER_CODE needs at least 20 characters")
 	}
-	db, err := store.Open(ctx, os.Getenv("DATABASE_URL"))
+	db, err := store.Open(ctx, cmp.Or(os.Getenv("DATABASE_URL"), os.Getenv("POSTGRES_URL")))
 	if err != nil {
 		return err
 	}
