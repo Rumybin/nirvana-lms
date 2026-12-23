@@ -2,6 +2,8 @@
 
 A learning site for a local committee: short lessons, cards that come back in time, field tasks, and an admin side that says what to do next.
 
+Live: https://nirvana-lms.vercel.app
+
 Made by Muhammad Bintang Jalaluddin Rumy for the MB/TL 2027 LMS challenge. It is an applicant's work, not an official AIESEC in Surabaya site. The people and numbers in the sample are invented.
 
 ## The idea
