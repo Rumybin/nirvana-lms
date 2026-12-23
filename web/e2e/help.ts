@@ -19,6 +19,18 @@ export async function openLesson(page: Page, course: string, lesson: string) {
   await expect(page.getByRole("heading", { level: 1, name: lesson })).toBeVisible()
 }
 
+export async function openCourse(page: Page, course: string) {
+  await page.goto("/admin/courses")
+  await page.getByRole("link", { name: course }).first().click()
+  await expect(page.getByRole("heading", { level: 1, name: course })).toBeVisible()
+}
+
+export async function openEditor(page: Page, course: string, lesson: string) {
+  await openCourse(page, course)
+  await page.getByRole("link", { name: lesson }).click()
+  await expect(page.getByRole("heading", { level: 1, name: lesson })).toBeVisible()
+}
+
 type Official = { questions: { text: string; options: { [letter: string]: string }; answer: string }[] }
 const official = JSON.parse(readFileSync(new URL("../../api/internal/sample/pdp.json", import.meta.url), "utf8")) as Official
 

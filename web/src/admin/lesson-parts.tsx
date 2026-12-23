@@ -8,7 +8,7 @@ import { useSave } from "@/admin/parts"
 import { SortableList } from "@/admin/sortable"
 import { Nothing } from "@/components/states"
 import { Button } from "@/components/ui/button"
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
+import { Field, FieldError, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
@@ -34,21 +34,21 @@ function Row({
   children: ReactNode
 }) {
   return (
-    <div className={cn("rounded-xl border bg-card", open && "border-ring shadow-md")}>
-      <div className="flex items-center gap-1 p-1.5 pr-3">
+    <div className={cn("rounded-2xl bg-card shadow-sm ring-1 ring-foreground/6", open && "shadow-md ring-2 ring-primary")}>
+      <div className="flex items-center gap-1 p-2 pr-3.5">
         {handle}
         <button
           type="button"
           aria-expanded={open}
           onClick={onToggle}
-          className="flex min-h-10 min-w-0 flex-1 items-center gap-3 rounded-lg px-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring"
+          className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-lg px-1 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring"
         >
           <span className="min-w-0 flex-1">{title}</span>
           {side}
           <ChevronDownIcon className={cn("size-4 shrink-0 text-muted-foreground transition-transform", open && "rotate-180")} />
         </button>
       </div>
-      {open && <div className="border-t p-4">{children}</div>}
+      {open && <div className="border-t p-4 md:p-5">{children}</div>}
     </div>
   )
 }
@@ -56,11 +56,11 @@ function Row({
 function FormFoot({ busy, disabled, onCancel, remove }: { busy: boolean; disabled: boolean; onCancel?: () => void; remove?: ReactNode }) {
   return (
     <div className="flex items-center gap-2">
-      <Button size="lg" type="submit" disabled={busy || disabled}>
+      <Button size="xl" type="submit" disabled={busy || disabled}>
         {busy && <Spinner data-icon="inline-start" />}Save
       </Button>
       {onCancel && (
-        <Button size="lg" type="button" variant="ghost" onClick={onCancel}>
+        <Button size="xl" type="button" variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
       )}
@@ -138,7 +138,7 @@ function QuestionForm({
           />
         </Field>
         <FieldSet>
-          <FieldLegend variant="label">Options. Mark the right one.</FieldLegend>
+          <FieldLegend variant="label">Options. Tap the letter of the right one.</FieldLegend>
           <div className="flex flex-col gap-2">
             {draft.options.map((option, i) => (
               <div key={i} className="flex items-center gap-2">
@@ -216,11 +216,7 @@ function QuestionForm({
                   Use now
                 </Button>
               </div>
-              {stop === undefined ? (
-                <FieldError>Write it like 1:25.</FieldError>
-              ) : (
-                <FieldDescription>“Use now” takes the time where the video is paused.</FieldDescription>
-              )}
+              {stop === undefined && <FieldError>Write it like 1:25.</FieldError>}
             </Field>
           )}
           <Field>
@@ -251,7 +247,7 @@ function QuestionForm({
           }
         />
         {question && question.people > 0 && (
-          <div className="rounded-xl bg-muted/60 p-4">
+          <div className="rounded-2xl bg-muted/60 p-4">
             <AnswerBars item={{ ...question, prompt: "How members answered" }} />
           </div>
         )}
@@ -271,16 +267,12 @@ export function QuestionsTab({
   return (
     <div className="flex flex-col gap-3">
       {asking !== undefined && (
-        <div className="rounded-xl border border-ring bg-card p-4 shadow-md">
+        <div className="rounded-2xl bg-card p-4 shadow-md ring-2 ring-primary md:p-5">
           <h2 className="pb-4 text-lg">New question{asking !== null && ` at ${writeClock(asking)}`}</h2>
           <QuestionForm key={asking} lesson={lesson} stopAt={asking} getTime={getTime} onDone={() => onAsk(undefined)} />
         </div>
       )}
-      {lesson.questions.length === 0 && asking === undefined && (
-        <Nothing icon={CircleHelpIcon} title="No questions yet">
-          Play the video, press “Stop here and ask a question”, or import them from Excel.
-        </Nothing>
-      )}
+      {lesson.questions.length === 0 && asking === undefined && <Nothing icon={CircleHelpIcon} title="No questions yet" />}
       <SortableList kind="questions" items={lesson.questions}>
         {(question, handle) => {
           const right = percent(question.right, question.people)
@@ -294,15 +286,20 @@ export function QuestionsTab({
                   <span className="line-clamp-2 leading-snug">{question.prompt}</span>
                   <span className="text-sm text-muted-foreground">
                     {question.stop_at === null ? "After the lesson" : `At ${clock(question.stop_at)}`}
-                    {!question.skill_id && ", no skill yet"}
+                    {!question.skill_id && <b className="text-wait">, no skill</b>}
                   </span>
                 </>
               }
               side={
                 question.people > 0 && (
-                  <span className={cn("text-right text-sm leading-tight", right < 50 && "text-wait")}>
-                    <b className="block tabular-nums">{right}%</b>
-                    <span className="text-xs">right at once</span>
+                  <span
+                    title="Right at the first try"
+                    className={cn(
+                      "grid size-11 shrink-0 place-items-center rounded-full font-heading text-sm font-extrabold tabular-nums",
+                      right < 60 ? "bg-wait-soft text-wait" : "bg-good-soft text-good"
+                    )}
+                  >
+                    {right}%
                   </span>
                 )
               }
@@ -313,7 +310,7 @@ export function QuestionsTab({
         }}
       </SortableList>
       {asking === undefined && (
-        <Button variant="outline" size="lg" className="w-fit bg-card" onClick={() => onAsk(null)}>
+        <Button variant="outline" size="xl" className="w-fit rounded-full bg-card" onClick={() => onAsk(null)}>
           <PlusIcon data-icon="inline-start" /> Add a question
         </Button>
       )}
@@ -388,11 +385,8 @@ export function CardsTab({ lesson, open, onOpen }: TabProps) {
   const [adding, setAdding] = useState(false)
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-muted-foreground">
-        Write a card once. It shows up in the deck of its topic, its function, its skill, and before an event that needs it.
-      </p>
       {adding && (
-        <div className="rounded-xl border border-ring bg-card p-4 shadow-md">
+        <div className="rounded-2xl bg-card p-4 shadow-md ring-2 ring-primary md:p-5">
           <CardForm lesson={lesson} onDone={() => setAdding(false)} />
         </div>
       )}
@@ -415,7 +409,7 @@ export function CardsTab({ lesson, open, onOpen }: TabProps) {
         )}
       </SortableList>
       {!adding && (
-        <Button variant="outline" size="lg" className="w-fit bg-card" onClick={() => setAdding(true)}>
+        <Button variant="outline" size="xl" className="w-fit rounded-full bg-card" onClick={() => setAdding(true)}>
           <PlusIcon data-icon="inline-start" /> Add a card
         </Button>
       )}
@@ -493,11 +487,8 @@ export function TasksTab({ lesson, open, onOpen }: TabProps) {
   const [adding, setAdding] = useState(false)
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-muted-foreground">
-        One small thing to do in real work. The member sends proof, and a lead who saw it confirms. This is how “understood” becomes “can do it”.
-      </p>
       {adding && (
-        <div className="rounded-xl border border-ring bg-card p-4 shadow-md">
+        <div className="rounded-2xl bg-card p-4 shadow-md ring-2 ring-primary md:p-5">
           <TaskForm lesson={lesson} onDone={() => setAdding(false)} />
         </div>
       )}
@@ -510,7 +501,7 @@ export function TasksTab({ lesson, open, onOpen }: TabProps) {
         )}
       </SortableList>
       {!adding && (
-        <Button variant="outline" size="lg" className="w-fit bg-card" onClick={() => setAdding(true)}>
+        <Button variant="outline" size="xl" className="w-fit rounded-full bg-card" onClick={() => setAdding(true)}>
           <PlusIcon data-icon="inline-start" /> Add a field task
         </Button>
       )}

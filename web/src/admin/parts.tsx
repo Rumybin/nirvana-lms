@@ -48,18 +48,6 @@ export function CauseBadge({ cause, className }: { cause: Cause; className?: str
   )
 }
 
-export function PageHead({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-      <div className="flex max-w-2xl flex-col gap-1">
-        <h1 className="text-2xl md:text-3xl">{title}</h1>
-        {children && <p className="text-muted-foreground">{children}</p>}
-      </div>
-      {action && <div className="flex flex-wrap items-center gap-2">{action}</div>}
-    </div>
-  )
-}
-
 /** The function an admin looks at. A lead always looks at their own. */
 export function useScope() {
   const { person } = useMe()

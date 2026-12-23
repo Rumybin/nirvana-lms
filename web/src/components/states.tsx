@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/button-link"
-import { CircleAlertIcon, type LucideIcon } from "lucide-react"
-import type { ReactNode } from "react"
+import { CircleAlertIcon } from "lucide-react"
+import type { ComponentType, ReactNode } from "react"
 import { isRouteErrorResponse, useRouteError } from "react-router"
 
 import { CloverMark } from "@/components/clover"
@@ -15,7 +15,9 @@ export function Loading() {
   )
 }
 
-export function Nothing({ icon: Icon, title, children, action }: { icon: LucideIcon; title: string; children?: ReactNode; action?: ReactNode }) {
+type NothingProps = { icon: ComponentType<{ className?: string }>; title: string; children?: ReactNode; action?: ReactNode }
+
+export function Nothing({ icon: Icon, title, children, action }: NothingProps) {
   return (
     <Empty className="border border-dashed">
       <EmptyHeader>

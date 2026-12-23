@@ -11,12 +11,12 @@ import { Textarea } from "@/components/ui/textarea"
 import { api, refresh, type Lesson } from "@/lib/api"
 
 const states = {
-  sent: { label: "Waiting for your team lead", icon: ClockIcon, className: "bg-wait-soft text-wait" },
+  sent: { label: "Waiting for your lead", icon: ClockIcon, className: "bg-wait-soft text-wait" },
   confirmed: { label: "Confirmed", icon: CheckIcon, className: "bg-good-soft text-good" },
-  returned: { label: "Needs one more thing", icon: UndoIcon, className: "bg-wait-soft text-wait" },
+  returned: { label: "One more thing", icon: UndoIcon, className: "bg-wait-soft text-wait" },
 }
 
-export function TaskCard({ task }: { task: Lesson["tasks"][number] }) {
+export function TaskCard({ task, isNext }: { task: Lesson["tasks"][number]; isNext: boolean }) {
   const [editing, setEditing] = useState(false)
   const [note, setNote] = useState(task.note ?? "")
   const [link, setLink] = useState(task.link ?? "")
@@ -29,7 +29,7 @@ export function TaskCard({ task }: { task: Lesson["tasks"][number] }) {
   })
   const state = task.status && states[task.status]
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
+    <article className="flex flex-col gap-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="font-sans text-lg font-bold tracking-normal">{task.title}</h3>
         {state && (
@@ -39,8 +39,8 @@ export function TaskCard({ task }: { task: Lesson["tasks"][number] }) {
         )}
       </div>
       {task.prompt && <p className="max-w-prose leading-relaxed">{task.prompt}</p>}
-      {task.reply && task.status !== "sent" && <p className="rounded-xl bg-muted p-3">Your team lead wrote: {task.reply}</p>}
-      {task.note && !editing && <p className="rounded-xl bg-muted p-3 whitespace-pre-line">{task.note}</p>}
+      {task.reply && task.status !== "sent" && <p className="rounded-2xl bg-wait-soft p-3.5 text-wait">{task.reply}</p>}
+      {task.note && !editing && <p className="rounded-2xl bg-muted p-3.5 whitespace-pre-line">{task.note}</p>}
       {editing ? (
         <form
           onSubmit={(event) => {
@@ -60,10 +60,10 @@ export function TaskCard({ task }: { task: Lesson["tasks"][number] }) {
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
               />
-              {task.proof && <FieldDescription>Your lead looks for: {task.proof}</FieldDescription>}
+              {task.proof && <FieldDescription>{task.proof}</FieldDescription>}
             </Field>
             <Field>
-              <FieldLabel htmlFor={`link-${task.id}`}>Link to a document or photo, if you have one</FieldLabel>
+              <FieldLabel htmlFor={`link-${task.id}`}>Link, if you have one</FieldLabel>
               <Input
                 id={`link-${task.id}`}
                 type="url"
@@ -76,10 +76,10 @@ export function TaskCard({ task }: { task: Lesson["tasks"][number] }) {
             </Field>
             {send.error && <FieldError>{send.error.message}</FieldError>}
             <div className="flex gap-2">
-              <Button size="xl" type="submit" disabled={send.isPending || !note.trim()}>
+              <Button size="xl" className="h-14 flex-1 text-lg" type="submit" disabled={send.isPending || !note.trim()}>
                 {send.isPending && <Spinner data-icon="inline-start" />}Send to your lead
               </Button>
-              <Button size="xl" variant="ghost" type="button" onClick={() => setEditing(false)}>
+              <Button size="xl" className="h-14" variant="ghost" type="button" onClick={() => setEditing(false)}>
                 Cancel
               </Button>
             </div>
@@ -87,7 +87,7 @@ export function TaskCard({ task }: { task: Lesson["tasks"][number] }) {
         </form>
       ) : (
         task.status !== "confirmed" && (
-          <Button variant="outline" size="lg" className="h-11 w-fit px-4" onClick={() => setEditing(true)}>
+          <Button variant={isNext ? "default" : "outline"} size="xl" className="h-14 text-lg" onClick={() => setEditing(true)}>
             {task.status ? "Change your proof" : "Add your proof"}
           </Button>
         )

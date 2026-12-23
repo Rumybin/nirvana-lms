@@ -111,8 +111,7 @@ function ImportForm({ lessonId, onDone }: { lessonId: string; onDone: () => void
       <DialogHeader>
         <DialogTitle>Import questions and cards</DialogTitle>
         <DialogDescription>
-          Use the same columns as the HR tools sheet: question id, question, option A to E, correct option, explanation. For cards: front, back,
-          linked question. A column “stop at” is optional.
+          Questions: question, option A to E, correct option, explanation, stop at. Cards: front, back, linked question.
         </DialogDescription>
       </DialogHeader>
       {rows ? (

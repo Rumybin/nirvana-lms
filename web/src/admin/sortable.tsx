@@ -63,7 +63,7 @@ function Row({ id, children }: { id: string; children: (handle: ReactNode) => Re
           {...attributes}
           {...listeners}
           aria-label="Move this row"
-          className="grid size-9 shrink-0 cursor-grab touch-none place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring active:cursor-grabbing"
+          className="grid h-11 w-9 shrink-0 cursor-grab touch-none place-items-center rounded-lg text-muted-foreground outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring active:cursor-grabbing"
         >
           <GripVerticalIcon className="size-4" />
         </button>

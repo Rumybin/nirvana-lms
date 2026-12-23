@@ -3,7 +3,7 @@ import { useState } from "react"
 import { useSave } from "@/admin/parts"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
@@ -50,7 +50,7 @@ function AssignForm({ finding, onDone }: { finding: Finding; onDone: () => void 
       }}
     >
       <DialogHeader>
-        <DialogTitle>One action, one owner, one date</DialogTitle>
+        <DialogTitle>Assign</DialogTitle>
         <DialogDescription>{finding.title}</DialogDescription>
       </DialogHeader>
       <FieldGroup>
@@ -68,10 +68,9 @@ function AssignForm({ finding, onDone }: { finding: Finding; onDone: () => void 
             <Input id="due" type="date" required min={isoDay()} value={due} onChange={(event) => setDue(event.target.value)} />
           </Field>
         </div>
-        <FieldDescription>Today's share of “{me.settings.leaves[finding.leaf]}” is saved with it, so you can see later if it moved.</FieldDescription>
       </FieldGroup>
       <DialogFooter>
-        <Button size="lg" type="submit" disabled={save.isPending}>
+        <Button size="xl" type="submit" disabled={save.isPending}>
           {save.isPending && <Spinner data-icon="inline-start" />}Assign
         </Button>
       </DialogFooter>

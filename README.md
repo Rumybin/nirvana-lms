@@ -23,17 +23,18 @@ When a function has all four leaves and its result is still behind plan, the sit
 
 | For | Page | What it does |
 | --- | --- | --- |
-| Members | Today | Cards that are due, the next lesson, field tasks, coming events |
+| Everyone | How it works | The thinking behind the site: problem, root cause, framework, definition, proof |
+| Members | Today | One thing to do now, and small pictures for the rest of the day |
 | | Courses | Course, topic, lesson. Videos stop for questions and a wrong answer is explained before the next try |
 | | Cards | Decks by due today, topic, function, skill or event. Works offline and sends the answers later |
 | | Skills | The clover for each skill, and the member's own progress as CSV |
-| Admins and team leads | Overview | One decision for this week with its evidence, and answers as they come in |
-| | Skill map | Every skill for every function |
-| | Feedback | Questions that mislead, and notes from members without a name |
+| Admins and team leads | Home | One decision for this week, past decisions, results against the plan, and answers as they come in |
+| | Skills | Where every function stops for every skill, as a map or a table |
+| | Inbox | Proof to confirm, notes to answer and questions that mislead, one at a time |
 | | Courses | Lessons, questions, cards and tasks. Import from Excel, CSV or Google Sheets |
-| | Field checks | Proof that waits for a lead |
+| | People | Roles, and a way back in for a lost phone |
 | | Calendar | Events that bring cards back |
-| | People, Data, Site | Roles, exports, results, history with undo, look and settings |
+| | Settings | Look, rules, teams, files, history with undo, and the join code |
 
 Visitors open their own copy of the sample, so a public link stays safe to play with. A copy is deleted after three days.
 

@@ -11,10 +11,18 @@ async function problems(page: Page, name: string) {
 }
 
 const groups = [
-  { name: "learning", size: phone, paths: ["/", "/learn", "/learn/courses", "/learn/cards", "/learn/cards/play?deck=due", "/learn/skills"] },
-  { name: "insight", size: {}, paths: ["/admin", "/admin/map", "/admin/feedback"] },
-  { name: "teaching", size: {}, paths: ["/admin/content", "/admin/checks", "/admin/calendar"] },
-  { name: "managing", size: {}, paths: ["/admin/people", "/admin/data", "/admin/site"] },
+  { name: "learning", size: phone, paths: ["/", "/how", "/learn", "/learn/courses", "/learn/cards", "/learn/cards/play?deck=due", "/learn/skills"] },
+  { name: "insight", size: {}, paths: ["/admin", "/admin?view=decisions", "/admin?view=results", "/admin?view=activity", "/admin/skills"] },
+  {
+    name: "teaching",
+    size: {},
+    paths: ["/how", "/admin/courses", "/admin/inbox", "/admin/inbox?tab=notes", "/admin/inbox?tab=questions", "/admin/calendar"],
+  },
+  {
+    name: "managing",
+    size: {},
+    paths: ["/admin/people", ...["look", "rules", "teams", "files", "history", "access"].map((tab) => `/admin/settings?tab=${tab}`)],
+  },
 ]
 
 for (const { name, size, paths } of groups) {
@@ -44,8 +52,8 @@ test.describe("a lesson", () => {
     await jump(page, 9.6)
     await expect(page.getByRole("region", { name: "Question 1 of 8" })).toBeVisible()
     found.push(...(await problems(page, "question")))
-    await page.goto(page.url().replace("/learn/lessons/", "/admin/content/"))
-    await expect(page.getByRole("tab", { name: /Questions/ })).toBeVisible()
+    await page.goto(page.url().replace("/learn/", "/admin/"))
+    await expect(page.getByRole("button", { name: /^Questions/ })).toBeVisible()
     found.push(...(await problems(page, "editor")))
     expect(found).toEqual([])
   })

@@ -1,41 +1,47 @@
-import { ButtonLink } from "@/components/button-link"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { cn } from "cn"
-import { LayersIcon } from "lucide-react"
 import { useState } from "react"
 import { Link } from "react-router"
 
+import { CalendarIcon, CardsIcon, CoursesIcon, SkillsIcon } from "@/components/art"
+import { Segments } from "@/components/chips"
+import { CloverMark } from "@/components/clover"
+import { FunctionIcon } from "@/components/function-mark"
 import { Nothing } from "@/components/states"
-import { cardsQuery, learnQuery, type CardItem } from "@/lib/api"
+import { cardsQuery, learnQuery } from "@/lib/api"
 import { buildDecks, isKept, type Deck } from "@/lib/deck"
-import { count, inDays } from "@/lib/format"
-import { functionCode, useMe } from "@/lib/me"
-import { Chips } from "@/member/courses"
+import { count, percent } from "@/lib/format"
+import { useMe } from "@/lib/me"
 
 type Group = "topics" | "functions" | "skills" | "peaks"
 
-const tones = [
-  { label: "Remembered", className: "bg-primary" },
-  { label: "Seen", className: "bg-petal/55" },
-  { label: "New", className: "bg-leaf-empty" },
-]
-const toneOf = (card: CardItem) => (isKept(card) ? 0 : card.seen ? 1 : 2)
+const pile = "absolute inset-0 rounded-3xl transition-transform duration-300 ease-out"
 
-/** One small card for every card in the deck. */
-function Pips({ cards }: { cards: CardItem[] }) {
+/** The cards of today, drawn as the pile they are. */
+function DuePile({ due }: { due: number }) {
   return (
-    <span className="flex flex-wrap gap-1" aria-hidden>
-      {cards
-        .map(toneOf)
-        .sort()
-        .map((tone, i) => (
-          <span key={i} className={cn("h-3.5 w-2.5 rounded-[3px]", tones[tone].className)} />
-        ))}
-    </span>
+    <section className="grid place-items-center px-6 pt-9 pb-14 scene md:rounded-3xl">
+      <Link
+        to="/learn/cards/play?deck=due"
+        className="group relative block h-52 w-full max-w-72 rounded-3xl outline-none focus-visible:ring-4 focus-visible:ring-white/60 md:h-60 md:max-w-80"
+      >
+        <span className={`${pile} translate-y-3 rotate-6 bg-petal group-hover:rotate-9`} />
+        <span className={`${pile} -rotate-3 bg-silver group-hover:-rotate-5`} />
+        <span className={`${pile} grid place-items-center p-5 text-center sheet shadow-2xl group-active:scale-98`}>
+          <span className="flex flex-col items-center">
+            <CloverMark className="size-9 text-primary" />
+            <span className="font-heading text-7xl leading-none font-extrabold">{due}</span>
+            <span className="text-lg font-bold">
+              <span className="sr-only">{due === 1 ? "card" : "cards"} </span>due today
+            </span>
+          </span>
+        </span>
+      </Link>
+    </section>
   )
 }
 
-function DeckLink({ deck, about }: { deck: Deck; about: string }) {
+function DeckTile({ deck }: { deck: Deck }) {
   const kept = deck.cards.filter(isKept).length
   const due = deck.cards.filter((card) => card.due).length
   return (
@@ -43,17 +49,23 @@ function DeckLink({ deck, about }: { deck: Deck; about: string }) {
       to={`/learn/cards/play?deck=${deck.id}`}
       className="group relative block h-full rounded-2xl outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2"
     >
-      <span className="absolute inset-x-3 -bottom-2 h-10 rounded-2xl border bg-secondary transition-transform duration-300 ease-out group-hover:translate-y-1" />
-      <span className="absolute inset-x-1.5 -bottom-1 h-10 rounded-2xl border bg-muted transition-transform duration-300 ease-out group-hover:translate-y-0.5" />
-      <span className="relative flex h-full min-h-40 flex-col gap-1 rounded-2xl border bg-card p-5 transition-colors group-hover:border-ring">
-        <span className="font-heading text-lg leading-snug font-extrabold tracking-tight">{deck.title}</span>
-        <span className="line-clamp-2 text-sm text-muted-foreground">{about}</span>
-        <span className="mt-auto flex flex-col gap-2 pt-4">
-          <Pips cards={deck.cards} />
-          <span className="flex justify-between text-sm text-muted-foreground">
-            <span>{count(deck.cards.length, "card")}</span>
-            <span>{due > 0 ? <b className="text-primary">{due} due</b> : kept > 0 ? `${kept} remembered` : "New"}</span>
+      <span className="absolute inset-x-4 -bottom-2 h-10 rounded-2xl bg-petal/70 transition-transform duration-300 ease-out group-hover:translate-y-1" />
+      <span className="absolute inset-x-2 -bottom-1 h-10 rounded-2xl bg-silver transition-transform duration-300 ease-out group-hover:translate-y-0.5" />
+      <span className="relative flex h-full min-h-36 flex-col rounded-2xl border bg-card p-4 transition-colors group-hover:border-ring">
+        <span className="line-clamp-3 leading-snug font-bold text-balance md:text-lg">{deck.title}</span>
+        <span className="mt-auto flex items-center justify-between pt-3 text-sm font-bold text-muted-foreground tabular-nums">
+          <span className="flex items-center gap-1.5">
+            <CardsIcon className="size-4.5" /> {deck.cards.length}
+            <span className="sr-only"> cards</span>
           </span>
+          {due > 0 && <span className="rounded-full bg-primary px-2 text-primary-foreground">{due} due</span>}
+        </span>
+        <span
+          className="mt-2 h-1.5 overflow-hidden rounded-full bg-secondary"
+          role="img"
+          aria-label={`${kept} of ${count(deck.cards.length, "card")} remembered`}
+        >
+          <span className="block h-full rounded-full bg-primary" style={{ width: `${percent(kept, deck.cards.length)}%` }} />
         </span>
       </span>
     </Link>
@@ -68,56 +80,26 @@ export function Cards() {
   const decks = buildDecks(cards, learn, me)
   const due = cards.filter((card) => card.due).length
   const options = [
-    { value: "topics", label: "By topic" },
-    { value: "functions", label: "By function" },
-    { value: "skills", label: "By skill" },
-    ...(decks.peaks.length > 0 ? [{ value: "peaks", label: "Before an event" }] : []),
+    { value: "topics", label: "Topic", icon: <CoursesIcon /> },
+    { value: "functions", label: "Function", icon: <FunctionIcon code="Everyone" /> },
+    { value: "skills", label: "Skill", icon: <SkillsIcon /> },
+    ...(decks.peaks.length > 0 ? [{ value: "peaks", label: "Event", icon: <CalendarIcon /> }] : []),
   ]
-  const about = (deck: Deck) => {
-    const peak = learn.peaks.find((item) => deck.id === `peak:${item.id}`)
-    return peak ? `${functionCode(me, peak.function_id)}, ${inDays(peak.days)}` : deck.about
-  }
-  if (cards.length === 0) {
-    return (
-      <div className="mx-auto max-w-lg p-6">
-        <Nothing icon={LayersIcon} title="No cards yet">
-          Cards appear here when a published lesson has them.
-        </Nothing>
-      </div>
-    )
-  }
   return (
-    <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-7 md:px-6 md:py-10">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1.5">
-          <h1 className="text-3xl md:text-4xl">Choose a deck</h1>
-          <p className="max-w-prose text-muted-foreground">
-            A card you know rests for 3 days, then longer each time. A card you miss comes back sooner.
-          </p>
-        </div>
-        {due > 0 && (
-          <ButtonLink to="/learn/cards/play?deck=due" size="xl" className="max-md:w-full">
-            <LayersIcon data-icon="inline-start" /> {count(due, "card")} due today
-          </ButtonLink>
-        )}
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 *:min-w-0">
-        <Chips label="Group decks" value={group} onChange={(value) => setGroup(value as Group)} options={options} />
-        <ul className="flex gap-4 text-sm text-muted-foreground">
-          {tones.map((tone) => (
-            <li key={tone.label} className="flex items-center gap-1.5">
-              <span className={cn("h-3.5 w-2.5 rounded-[3px]", tone.className)} /> {tone.label}
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 md:px-8 md:py-9">
+      <h1 className="text-4xl max-md:sr-only">Cards</h1>
+      {due > 0 && <DuePile due={due} />}
+      <div className={cn("flex flex-col gap-6 px-4 pb-8 md:px-0", due === 0 && "max-md:pt-6")}>
+        <Segments label="Group decks" value={group} onChange={(value) => setGroup(value as Group)} options={options} />
+        {cards.length === 0 && <Nothing icon={CardsIcon} title="No cards yet" />}
+        <ul className="grid grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-3 xl:grid-cols-4">
+          {decks[group].map((deck) => (
+            <li key={deck.id}>
+              <DeckTile deck={deck} />
             </li>
           ))}
         </ul>
       </div>
-      <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-        {decks[group].map((deck) => (
-          <li key={deck.id}>
-            <DeckLink deck={deck} about={about(deck)} />
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

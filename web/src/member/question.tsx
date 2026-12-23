@@ -13,11 +13,15 @@ type Result = { correct: boolean; explanation: string; tries: number }
 export function QuestionPanel({
   question,
   place,
+  total,
+  done,
   onRight,
   onContinue,
 }: {
   question: LessonQuestion
   place: string
+  total: number
+  done: number
   onRight: (result: Result) => void
   onContinue: () => void
 }) {
@@ -48,9 +52,13 @@ export function QuestionPanel({
   return (
     <section
       aria-label={place}
-      className="flex animate-in flex-col gap-4 bg-card px-4 py-5 duration-300 ease-out fade-in slide-in-from-bottom-4 md:rounded-2xl md:border md:p-6"
+      className="flex animate-in flex-col gap-4 bg-card px-4 py-5 duration-300 ease-out fade-in slide-in-from-bottom-4 md:rounded-3xl md:border md:p-6"
     >
-      <p className="text-sm font-bold text-primary">{place}</p>
+      <span className="flex gap-1" aria-hidden>
+        {Array.from({ length: total }, (_, i) => (
+          <span key={i} className={cn("h-1.5 flex-1 rounded-full", i < done ? "bg-primary" : "bg-secondary")} />
+        ))}
+      </span>
       <h2 ref={heading} tabIndex={-1} className="font-sans text-xl leading-snug font-bold tracking-normal text-pretty outline-none">
         {question.prompt}
       </h2>
@@ -67,7 +75,7 @@ export function QuestionPanel({
               disabled={missed || Boolean(result) || check.isPending}
               onClick={() => setChoice(letter)}
               className={cn(
-                "flex min-h-13 items-center gap-3 rounded-xl border bg-background px-3 py-2.5 text-left leading-snug transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring enabled:hover:border-ring",
+                "flex min-h-14 items-center gap-3 rounded-2xl border bg-background px-3 py-2.5 text-left text-base leading-snug transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring enabled:hover:border-ring",
                 picked && !result && "border-primary bg-accent",
                 missed && "border-transparent text-muted-foreground line-through decoration-1",
                 picked && isRight && "border-good bg-good-soft"
@@ -110,14 +118,14 @@ export function QuestionPanel({
       </div>
 
       {isRight ? (
-        <Button ref={goOn} size="xl" className="scroll-mb-4" onClick={onContinue}>
+        <Button ref={goOn} size="xl" className="h-14 scroll-mb-4 text-lg" onClick={onContinue}>
           Continue
         </Button>
       ) : isWrong ? (
         <Button
           ref={goOn}
           size="xl"
-          className="scroll-mb-4"
+          className="h-14 scroll-mb-4 text-lg"
           onClick={() => {
             setChoice(null)
             check.reset()
@@ -127,15 +135,15 @@ export function QuestionPanel({
         </Button>
       ) : settings.ask_sure ? (
         <div className="grid grid-cols-2 gap-2">
-          <Button size="xl" variant="outline" disabled={!choice || check.isPending} onClick={() => check.mutate(false)}>
+          <Button size="xl" variant="outline" className="h-14" disabled={!choice || check.isPending} onClick={() => check.mutate(false)}>
             Not sure
           </Button>
-          <Button size="xl" disabled={!choice || check.isPending} onClick={() => check.mutate(true)}>
+          <Button size="xl" className="h-14" disabled={!choice || check.isPending} onClick={() => check.mutate(true)}>
             {check.isPending && <Spinner data-icon="inline-start" />}I am sure
           </Button>
         </div>
       ) : (
-        <Button size="xl" disabled={!choice || check.isPending} onClick={() => check.mutate(true)}>
+        <Button size="xl" className="h-14" disabled={!choice || check.isPending} onClick={() => check.mutate(true)}>
           {check.isPending && <Spinner data-icon="inline-start" />}Check
         </Button>
       )}

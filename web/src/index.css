@@ -24,14 +24,6 @@
   --color-leaf-empty: var(--leaf-empty);
   --color-leaf-dim: var(--leaf-dim);
   --color-context: var(--context);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -63,10 +55,6 @@
 /* An admin picks --brand. Every red on the site follows it. */
 :root {
   --brand: #93001e;
-  --scene-from: #33000a;
-  --scene-mid: #76000c;
-  --scene-to: #a80a2e;
-  --petal: #f0596f;
   --paper: #fefcf9;
   --silver: #d3d1d6;
   --good: #17694a;
@@ -75,7 +63,6 @@
   --wait-soft: #fdf1da;
   --wait-line: #d98a00;
   --leaf-empty: #e3dee6;
-  --leaf-dim: color-mix(in oklab, var(--scene-mid) 82%, white);
   --context: #9a8fa1;
   --background: #f5f3f6;
   --foreground: #2a1015;
@@ -83,31 +70,34 @@
   --card-foreground: var(--foreground);
   --popover: #fffefd;
   --popover-foreground: var(--foreground);
-  --primary: var(--brand);
   --primary-foreground: #ffffff;
   --secondary: #ebe7ee;
   --secondary-foreground: #3a1a20;
   --muted: #efecf1;
   --muted-foreground: #6a585f;
-  --accent: color-mix(in oklab, var(--brand) 9%, #fffefd);
-  --accent-foreground: var(--scene-from);
   --destructive: #b3151b;
   --border: #e1dce4;
   --input: #cbc4cf;
-  --ring: color-mix(in oklab, var(--brand) 60%, white);
   --radius: 0.7rem;
-  --sidebar: var(--scene-from);
-  --sidebar-foreground: #f4e8eb;
-  --sidebar-primary: var(--paper);
-  --sidebar-primary-foreground: var(--scene-from);
-  --sidebar-accent: rgb(255 255 255 / 0.13);
-  --sidebar-accent-foreground: #ffffff;
-  --sidebar-border: rgb(255 255 255 / 0.14);
-  --sidebar-ring: var(--petal);
+}
+
+/* The preview in Settings has a brand of its own, so it works these out again. */
+:root,
+.brand-scope {
+  --scene-from: #33000a;
+  --scene-mid: #76000c;
+  --scene-to: #a80a2e;
+  --petal: #f0596f;
+  --leaf-dim: color-mix(in oklab, var(--scene-mid) 82%, white);
+  --primary: var(--brand);
+  --accent: color-mix(in oklab, var(--brand) 9%, #fffefd);
+  --accent-foreground: var(--scene-from);
+  --ring: color-mix(in oklab, var(--brand) 60%, white);
 }
 
 @supports (color: oklch(from red l c h)) {
-  :root {
+  :root,
+  .brand-scope {
     --scene-from: oklch(from var(--brand) 0.205 min(c, 0.085) h);
     --scene-mid: oklch(from var(--brand) 0.355 min(c, 0.145) h);
     --scene-to: oklch(from var(--brand) 0.465 min(c * 1.1, 0.185) h);
@@ -121,7 +111,7 @@
   }
   html {
     @apply font-sans;
-    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum";
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -178,6 +168,13 @@
 
 @utility arrive {
   animation: arrive 600ms var(--ease-out);
+}
+
+/* Only the page with the five steps glides from one to the next. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#framework) {
+    scroll-behavior: smooth;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

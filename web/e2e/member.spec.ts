@@ -88,8 +88,11 @@ test("every page opens without errors and fits a small phone", async ({ page }) 
   })
   await page.setViewportSize({ width: 360, height: 740 })
   await openSample(page, "Open as a member")
-  const member = ["/", "/learn", "/learn/courses", "/learn/cards", "/learn/cards/play?deck=due", "/learn/skills"]
-  const admin = ["", "/map", "/feedback", "/content", "/checks", "/calendar", "/people", "/data", "/site"].map((path) => `/admin${path}`)
+  const member = ["/", "/how", "/learn", "/learn/courses", "/learn/cards", "/learn/cards/play?deck=due", "/learn/skills"]
+  const home = ["now", "decisions", "results", "activity"].map((view) => `?view=${view}`)
+  const inbox = ["proof", "notes", "questions"].map((tab) => `/inbox?tab=${tab}`)
+  const settings = ["look", "rules", "teams", "files", "history", "access"].map((tab) => `/settings?tab=${tab}`)
+  const admin = [...home, ...inbox, ...settings, "/skills", "/courses", "/calendar", "/people"].map((path) => `/admin${path}`)
   for (const path of [...member, ...admin]) {
     await page.goto(path)
     await expect(page.getByRole("heading").first()).toBeVisible()

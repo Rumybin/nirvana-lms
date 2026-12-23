@@ -63,7 +63,7 @@ it("knows which colours hide white text", () => {
 
 describe("card answers without a connection", () => {
   const kept = new Map<string, string>()
-  const waiting = () => JSON.parse(kept.get("nirvana.reviews") ?? "[]") as { card_id: string }[]
+  const waiting = () => JSON.parse(kept.get("nirvana.reviews") ?? "[]") as { id: string; card_id: string }[]
   beforeEach(() => {
     kept.clear()
     vi.stubGlobal("localStorage", {
@@ -93,6 +93,14 @@ describe("card answers without a connection", () => {
     answers(200)
     await sendReviews()
     expect(waiting()).toHaveLength(0)
+  })
+
+  it("gives every answer its own id, also without https", () => {
+    addReview("one", true)
+    addReview("two", true)
+    const ids = waiting().map((review) => review.id)
+    expect(new Set(ids).size).toBe(2)
+    for (const id of ids) expect(id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/)
   })
 
   it("drops answers that the server will never accept", async () => {

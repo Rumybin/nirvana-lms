@@ -1,18 +1,18 @@
 import { useMutation, useQuery } from "@tanstack/react-query"
 import { cn } from "cn"
-import { CameraIcon, UploadIcon } from "lucide-react"
-import type { RefObject } from "react"
+import { CameraIcon, FileTextIcon, FilmIcon, PresentationIcon, UploadIcon } from "lucide-react"
+import type { ReactNode, RefObject } from "react"
 import { useNavigate } from "react-router"
 
 import { RemoveButton, useDraft } from "@/admin/form"
 import { useSave } from "@/admin/parts"
+import { Segments } from "@/components/chips"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea } from "@/components/ui/textarea"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { contentQuery, uploadFile, type EditLesson, type LessonKind } from "@/lib/api"
 import { frameUrl, youtubeId } from "@/lib/media"
 import type { PlayerHandle } from "@/member/player"
@@ -40,10 +40,10 @@ function UploadButton({ accept, label, onUrl }: { accept: string; label: string;
   )
 }
 
-const kinds: { value: LessonKind; label: string }[] = [
-  { value: "video", label: "Video" },
-  { value: "slides", label: "Slides" },
-  { value: "reading", label: "Text" },
+const kinds: { value: LessonKind; label: string; icon: ReactNode }[] = [
+  { value: "video", label: "Video", icon: <FilmIcon /> },
+  { value: "slides", label: "Slides", icon: <PresentationIcon /> },
+  { value: "reading", label: "Text", icon: <FileTextIcon /> },
 ]
 
 export function LessonSettings({ lesson, player }: { lesson: EditLesson; player: RefObject<PlayerHandle | null> }) {
@@ -82,7 +82,7 @@ export function LessonSettings({ lesson, player }: { lesson: EditLesson; player:
 
   return (
     <form
-      className="rounded-xl border bg-card p-5"
+      className="rounded-3xl bg-card p-5 shadow-sm ring-1 ring-foreground/6 md:p-6"
       onSubmit={(event) => {
         event.preventDefault()
         save.mutate({ path: `/items/lessons/${lesson.id}`, method: "PATCH", body: draft })
@@ -97,21 +97,7 @@ export function LessonSettings({ lesson, player }: { lesson: EditLesson; player:
           <FieldLabel htmlFor="lesson-summary">One sentence about it</FieldLabel>
           <Textarea id="lesson-summary" rows={2} maxLength={300} value={draft.summary} onChange={(event) => set({ summary: event.target.value })} />
         </Field>
-        <Field>
-          <FieldLabel>What is in it</FieldLabel>
-          <ToggleGroup
-            aria-label="Kind of lesson"
-            variant="outline"
-            value={[draft.kind]}
-            onValueChange={(next) => next[0] && set({ kind: next[0] as LessonKind })}
-          >
-            {kinds.map((kind) => (
-              <ToggleGroupItem key={kind.value} value={kind.value} className="h-9 px-5 aria-pressed:bg-primary aria-pressed:text-primary-foreground">
-                {kind.label}
-              </ToggleGroupItem>
-            ))}
-          </ToggleGroup>
-        </Field>
+        <Segments label="Kind of lesson" value={draft.kind} onChange={(kind) => set({ kind: kind as LessonKind })} options={kinds} />
         {draft.kind !== "reading" && (
           <Field>
             <FieldLabel htmlFor="lesson-media">{draft.kind === "video" ? "Video link" : "Link to the slides"}</FieldLabel>
@@ -121,8 +107,8 @@ export function LessonSettings({ lesson, player }: { lesson: EditLesson; player:
             </div>
             <FieldDescription>
               {draft.kind === "video"
-                ? "YouTube links (also unlisted) and mp4 files stop for questions. Drive and Canva links play, but their questions come at the end. Uploads go up to 4 MB, so put longer videos on YouTube."
-                : "Google Slides, Canva or Drive. Set the sharing to “anyone with the link”."}
+                ? "YouTube and mp4 stop for questions. Other sites ask them at the end. Uploads go up to 4 MB."
+                : "Google Slides, Canva or Drive, open to anyone with the link."}
             </FieldDescription>
           </Field>
         )}
@@ -144,9 +130,7 @@ export function LessonSettings({ lesson, player }: { lesson: EditLesson; player:
             {isFile && (
               <Field>
                 <FieldLabel>Captions</FieldLabel>
-                <FieldDescription>
-                  {draft.captions_url ? "Captions are on. Members can turn them off." : "A .vtt file. People on a bus read along without sound."}
-                </FieldDescription>
+                <FieldDescription>{draft.captions_url ? "On" : "A .vtt file"}</FieldDescription>
                 <div className="flex flex-wrap gap-2">
                   <UploadButton
                     accept=".vtt,text/vtt"
@@ -173,7 +157,7 @@ export function LessonSettings({ lesson, player }: { lesson: EditLesson; player:
             value={draft.body}
             onChange={(event) => set({ body: event.target.value })}
           />
-          <FieldDescription>Start a line with ## for a heading or - for a list. Put ** around words to make them bold.</FieldDescription>
+          <FieldDescription>## heading, - list, **bold**</FieldDescription>
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field>
@@ -202,16 +186,16 @@ export function LessonSettings({ lesson, player }: { lesson: EditLesson; player:
           )}
         </div>
         <div className="flex items-center justify-between gap-2">
-          <Button size="lg" type="submit" disabled={save.isPending || !changed || !draft.title.trim()}>
+          <Button size="xl" type="submit" disabled={save.isPending || !changed || !draft.title.trim()}>
             {save.isPending && <Spinner data-icon="inline-start" />}Save
           </Button>
           <RemoveButton
             path={`/items/lessons/${lesson.id}`}
             name={lesson.title}
             label="Remove this lesson"
-            onDone={() => void navigate(`/admin/content?course=${lesson.course.id}`)}
+            onDone={() => void navigate(`/admin/courses/${lesson.course.id}`)}
           >
-            Its questions, cards and tasks go with it. You can undo this from the message or from the history.
+            Its questions, cards and tasks go with it. You can undo this.
           </RemoveButton>
         </div>
       </FieldGroup>

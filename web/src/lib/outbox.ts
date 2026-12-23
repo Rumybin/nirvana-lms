@@ -14,8 +14,18 @@ function waiting(): Review[] {
   }
 }
 
+// crypto.randomUUID is missing on plain http, for example when a laptop shares the site over Wi-Fi.
+function newId() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"))
+    .join("")
+    .replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-")
+}
+
 export function addReview(cardId: string, known: boolean) {
-  const review = { id: crypto.randomUUID(), card_id: cardId, known, at: new Date().toISOString() }
+  const review = { id: newId(), card_id: cardId, known, at: new Date().toISOString() }
   localStorage.setItem(storage, JSON.stringify([...waiting(), review]))
 }
 

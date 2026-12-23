@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react"
 import { useNavigate, useParams } from "react-router"
 
 import { CloverMark } from "@/components/clover"
+import { FunctionIcon } from "@/components/function-mark"
 import { Loading } from "@/components/states"
 import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
@@ -83,8 +84,8 @@ export function Join() {
                   key={item.id}
                   title={item.name}
                   className={cn(
-                    "grid h-12 cursor-pointer place-items-center rounded-xl border bg-card px-1 text-center text-sm font-bold has-focus-visible:ring-3 has-focus-visible:ring-ring",
-                    functionId === item.id && "border-primary bg-primary text-primary-foreground"
+                    "flex h-18 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-2xl border bg-card px-1 text-sm font-bold transition-[scale] duration-200 ease-out active:scale-96 has-focus-visible:ring-3 has-focus-visible:ring-ring",
+                    functionId === item.id ? "border-primary bg-primary text-primary-foreground" : "[&_svg]:text-primary"
                   )}
                 >
                   <input
@@ -96,18 +97,17 @@ export function Join() {
                     onChange={() => setFunctionId(item.id)}
                     className="sr-only"
                   />
+                  <FunctionIcon code={item.code} className="size-6" />
                   {item.code}
                 </label>
               ))}
             </div>
           </fieldset>
           {join.error && <FieldError>{join.error.message}</FieldError>}
-          <Button size="xl" className="h-14" type="submit" disabled={join.isPending || !name.trim() || !functionId}>
+          <Button size="xl" className="h-14 text-lg" type="submit" disabled={join.isPending || !name.trim() || !functionId}>
             {join.isPending && <Spinner data-icon="inline-start" />}Start learning
           </Button>
-          {page.data.kind === "sample" && (
-            <p className="text-sm text-muted-foreground">This is a sample workspace. It is deleted after three days.</p>
-          )}
+          {page.data.kind === "sample" && <p className="text-center text-sm text-muted-foreground">A sample. It is deleted after three days.</p>}
         </FieldGroup>
       </form>
     </Sheet>

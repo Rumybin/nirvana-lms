@@ -25,8 +25,8 @@ export function LessonThumb({
       )}
       {lesson.kind === "video" && lesson.poster_url && (
         <span className="absolute inset-0 grid place-items-center">
-          <span className="grid size-12 place-items-center rounded-full bg-paper text-primary shadow-lg">
-            <PlayIcon className="size-5 translate-x-px fill-current" />
+          <span className="grid size-16 place-items-center rounded-full bg-paper text-primary shadow-lg">
+            <PlayIcon className="size-7 translate-x-0.5 fill-current" />
           </span>
         </span>
       )}

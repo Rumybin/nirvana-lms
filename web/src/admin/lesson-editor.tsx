@@ -1,19 +1,22 @@
-import { ButtonLink } from "@/components/button-link"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { cn } from "cn"
-import { EyeIcon, FileSpreadsheetIcon, FilmIcon, PlusIcon } from "lucide-react"
+import { EyeIcon, EyeOffIcon, FileSpreadsheetIcon, FilmIcon, LockIcon, MoreHorizontalIcon, PlusIcon, SlidersHorizontalIcon } from "lucide-react"
 import { useRef, useState, type RefObject } from "react"
-import { Link, useParams, useSearchParams } from "react-router"
+import { useNavigate, useParams, useSearchParams } from "react-router"
 
-import { StatusBadge } from "@/admin/content"
+import { DraftBadge } from "@/admin/courses"
 import { ImportDialog } from "@/admin/import"
 import { CardsTab, QuestionsTab, TasksTab } from "@/admin/lesson-parts"
 import { LessonSettings } from "@/admin/lesson-settings"
 import { useSave } from "@/admin/parts"
+import { TopBar } from "@/admin/top-bar"
+import { StepIcon } from "@/components/art"
+import { ButtonLink } from "@/components/button-link"
+import { Segments } from "@/components/chips"
 import { Prose } from "@/components/prose"
 import { Nothing } from "@/components/states"
 import { Button } from "@/components/ui/button"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { editLessonQuery, type EditLesson } from "@/lib/api"
 import { clock, groupBy, writeClock } from "@/lib/format"
 import { useMe } from "@/lib/me"
@@ -37,53 +40,48 @@ function Timeline({
   const stops = groupBy(lesson.questions, (q) => q.stop_at ?? total).sort(([a], [b]) => a - b)
   const notes = lesson.voices.filter((voice) => voice.second !== null)
   return (
-    <div className="flex flex-col gap-1">
-      <div className="relative mx-6 h-19">
-        {/* A shortcut for the mouse. The slider in the player does the same for the keyboard. */}
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-6.5 h-6 cursor-pointer"
-          onClick={(event) => {
-            const box = event.currentTarget.getBoundingClientRect()
-            onSeek(((event.clientX - box.left) / box.width) * total)
-          }}
-        >
-          <div className="mt-1.5 h-3 rounded-full bg-secondary" />
-        </div>
-        <span className="pointer-events-none absolute top-8 left-0 h-3 rounded-full bg-primary" style={{ width: at(now) }} />
-        {stops.map(([second, list]) => (
-          <button
-            key={second}
-            type="button"
-            onClick={() => onOpen(list[0].id)}
-            className="absolute top-0 flex h-11 -translate-x-1/2 flex-col items-center outline-none"
-            style={{ left: at(second) }}
-          >
-            <span className="grid h-6 min-w-6 place-items-center rounded-full bg-scene-mid px-1.5 text-xs font-bold whitespace-nowrap text-white">
-              <span className="sr-only">Question </span>
-              {list.length === 1
-                ? lesson.questions.indexOf(list[0]) + 1
-                : `${lesson.questions.indexOf(list[0]) + 1} to ${lesson.questions.indexOf(list.at(-1)!) + 1}`}
-              <span className="sr-only"> at {clock(second)}</span>
-            </span>
-            <span className="w-0.5 flex-1 bg-scene-mid" />
-          </button>
-        ))}
-        {notes.map((voice) => (
-          <button
-            key={voice.id}
-            type="button"
-            title={voice.body || "This part is not clear"}
-            onClick={() => onSeek(Math.max(0, voice.second! - 2))}
-            aria-label={`Note at ${clock(voice.second!)}: ${voice.body || "not clear"}`}
-            className="absolute top-13 size-4 -translate-x-1/2 rounded-full border-2 border-card bg-wait-line outline-none focus-visible:ring-3 focus-visible:ring-ring"
-            style={{ left: at(voice.second!) }}
-          />
-        ))}
+    <div className="relative mx-6 h-19">
+      {/* A shortcut for the mouse. The slider in the player does the same for the keyboard. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-6.5 h-6 cursor-pointer"
+        onClick={(event) => {
+          const box = event.currentTarget.getBoundingClientRect()
+          onSeek(((event.clientX - box.left) / box.width) * total)
+        }}
+      >
+        <div className="mt-1.5 h-3 rounded-full bg-secondary" />
       </div>
-      {notes.length > 0 && (
-        <p className="px-6 text-xs text-muted-foreground">Amber dots are notes from members. Click one to hear what came before it.</p>
-      )}
+      <span className="pointer-events-none absolute top-8 left-0 h-3 rounded-full bg-primary" style={{ width: at(now) }} />
+      {stops.map(([second, list]) => (
+        <button
+          key={second}
+          type="button"
+          onClick={() => onOpen(list[0].id)}
+          className="absolute top-0 flex h-11 -translate-x-1/2 flex-col items-center outline-none"
+          style={{ left: at(second) }}
+        >
+          <span className="grid h-6 min-w-6 place-items-center rounded-full bg-scene-mid px-1.5 text-xs font-bold whitespace-nowrap text-white">
+            <span className="sr-only">Question </span>
+            {list.length === 1
+              ? lesson.questions.indexOf(list[0]) + 1
+              : `${lesson.questions.indexOf(list[0]) + 1} to ${lesson.questions.indexOf(list.at(-1)!) + 1}`}
+            <span className="sr-only"> at {clock(second)}</span>
+          </span>
+          <span className="w-0.5 flex-1 bg-scene-mid" />
+        </button>
+      ))}
+      {notes.map((voice) => (
+        <button
+          key={voice.id}
+          type="button"
+          title={voice.body || "This part is not clear"}
+          onClick={() => onSeek(Math.max(0, voice.second! - 2))}
+          aria-label={`Note at ${clock(voice.second!)}: ${voice.body || "not clear"}`}
+          className="absolute top-13 size-4 -translate-x-1/2 rounded-full border-2 border-card bg-wait-line outline-none focus-visible:ring-3 focus-visible:ring-ring"
+          style={{ left: at(voice.second!) }}
+        />
+      ))}
     </div>
   )
 }
@@ -91,6 +89,7 @@ function Timeline({
 function Desk({
   lesson,
   player,
+  withStops,
   onTime,
   onAsk,
   onOpen,
@@ -98,6 +97,7 @@ function Desk({
 }: {
   lesson: EditLesson
   player: RefObject<PlayerHandle | null>
+  withStops: boolean
   onTime: (second: number) => void
   onAsk: (second: number) => void
   onOpen: (id: string) => void
@@ -108,25 +108,18 @@ function Desk({
   const frame = lesson.media_url ? frameUrl(lesson.media_url) : null
   if (lesson.kind === "reading" || (!lesson.media_url && lesson.body)) {
     return (
-      <div className="max-h-[70vh] overflow-y-auto rounded-2xl border bg-card p-6">
-        {lesson.body ? <Prose text={lesson.body} /> : <p className="text-muted-foreground">Write the text under Settings.</p>}
+      <div className="max-h-[70vh] overflow-y-auto rounded-3xl bg-card p-6 shadow-sm ring-1 ring-foreground/6">
+        {lesson.body ? <Prose text={lesson.body} /> : <Button onClick={onSettings}>Write the text</Button>}
       </div>
     )
   }
   if (!lesson.media_url) {
-    return (
-      <Nothing icon={FilmIcon} title="No video yet" action={<Button onClick={onSettings}>Add a video or slides</Button>}>
-        Paste a YouTube link, or upload a short file.
-      </Nothing>
-    )
+    return <Nothing icon={FilmIcon} title="No video yet" action={<Button onClick={onSettings}>Add a video or slides</Button>} />
   }
   if (frame) {
     return (
-      <div className="flex flex-col gap-2">
-        <div className="aspect-video overflow-hidden rounded-2xl bg-black">
-          <iframe src={frame} title={lesson.title} allowFullScreen className="size-full" />
-        </div>
-        <p className="text-sm text-muted-foreground">This site cannot be paused from here, so the questions come after it.</p>
+      <div className="aspect-video overflow-hidden rounded-3xl bg-black">
+        <iframe src={frame} title={lesson.title} allowFullScreen className="size-full" />
       </div>
     )
   }
@@ -150,18 +143,21 @@ function Desk({
             save.mutate({ path: `/items/lessons/${lesson.id}`, method: "PATCH", body: { seconds: Math.round(seconds * 10) / 10 } })
         }}
       />
-      <Timeline lesson={lesson} now={now} onSeek={(second) => player.current?.seek(second)} onOpen={onOpen} />
-      <Button
-        variant="outline"
-        size="xl"
-        className="bg-card"
-        onClick={() => {
-          player.current?.pause()
-          onAsk(now)
-        }}
-      >
-        <PlusIcon data-icon="inline-start" /> Stop here and ask a question, {writeClock(now)}
-      </Button>
+      {withStops && (
+        <>
+          <Timeline lesson={lesson} now={now} onSeek={(second) => player.current?.seek(second)} onOpen={onOpen} />
+          <Button
+            size="xl"
+            className="h-14 text-lg"
+            onClick={() => {
+              player.current?.pause()
+              onAsk(now)
+            }}
+          >
+            <PlusIcon data-icon="inline-start" /> Stop here and ask, {writeClock(now)}
+          </Button>
+        </>
+      )}
     </div>
   )
 }
@@ -174,6 +170,7 @@ export function LessonEditor() {
 
 function Editor({ lesson }: { lesson: EditLesson }) {
   const me = useMe()
+  const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const player = useRef<PlayerHandle>(null)
   const time = useRef(0)
@@ -182,62 +179,61 @@ function Editor({ lesson }: { lesson: EditLesson }) {
   const tab = params.get("tab") ?? "questions"
   const open = params.get("open")
   const go = (next: string, item?: string | null) => setParams(item ? { tab: next, open: item } : { tab: next }, { replace: true })
-  const publish = useSave({ done: lesson.status === "draft" ? "Published. Members can open it now." : "Back to draft" })
+  const isDraft = lesson.status === "draft"
+  const publish = useSave({ done: isDraft ? "Published. Members can open it now." : "Back to draft" })
+  const flip = () => publish.mutate({ path: `/items/lessons/${lesson.id}`, method: "PATCH", body: { status: isDraft ? "published" : "draft" } })
   const mine = me.person.role === "admin" || lesson.course.function_id === me.person.function_id
-  const tabs = [
-    { value: "questions", label: "Questions", n: lesson.questions.length },
-    { value: "cards", label: "Cards", n: lesson.cards.length },
-    { value: "tasks", label: "Field tasks", n: lesson.tasks.length },
-    { value: "settings", label: "Settings" },
-  ]
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        <div className="flex min-w-0 flex-col gap-1">
-          <Link to={`/admin/content?course=${lesson.course.id}`} className="w-fit text-sm text-muted-foreground underline-offset-4 hover:underline">
-            {lesson.course.title}, {lesson.topic}
-          </Link>
-          <h1 className="flex flex-wrap items-center gap-3 text-2xl md:text-3xl">
-            {lesson.title} <StatusBadge status={lesson.status} />
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <ButtonLink to={`/learn/lessons/${lesson.id}`} variant="outline" size="lg">
-            <EyeIcon data-icon="inline-start" /> See it as a member
+      <TopBar title={lesson.title} back={`/admin/courses/${lesson.course.id}`}>
+        {isDraft && <DraftBadge />}
+        {mine && isDraft ? (
+          <Button size="xl" className="h-11 rounded-full px-5" disabled={publish.isPending} onClick={flip}>
+            Publish
+          </Button>
+        ) : (
+          <ButtonLink to={`/learn/lessons/${lesson.id}`} variant="outline" size="xl" className="h-11 rounded-full bg-card">
+            <EyeIcon data-icon="inline-start" /> Open it
           </ButtonLink>
-          {mine && (
-            <>
-              <Button variant="outline" size="lg" onClick={() => setImporting(true)}>
-                <FileSpreadsheetIcon data-icon="inline-start" /> Import from Excel
-              </Button>
-              <Button
-                size="lg"
-                variant={lesson.status === "draft" ? "default" : "outline"}
-                disabled={publish.isPending}
-                onClick={() =>
-                  publish.mutate({
-                    path: `/items/lessons/${lesson.id}`,
-                    method: "PATCH",
-                    body: { status: lesson.status === "draft" ? "published" : "draft" },
-                  })
-                }
-              >
-                {lesson.status === "draft" ? "Publish" : "Take offline"}
-              </Button>
-            </>
-          )}
-        </div>
-      </div>
+        )}
+        {mine && (
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" size="icon-lg" className="size-11 rounded-full bg-card" aria-label="More for this lesson" />}
+            >
+              <MoreHorizontalIcon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-52">
+              <DropdownMenuGroup>
+                <DropdownMenuItem onClick={() => setImporting(true)}>
+                  <FileSpreadsheetIcon /> Import from Excel
+                </DropdownMenuItem>
+                {isDraft ? (
+                  <DropdownMenuItem onClick={() => void navigate(`/learn/lessons/${lesson.id}`)}>
+                    <EyeIcon /> Open it
+                  </DropdownMenuItem>
+                ) : (
+                  <DropdownMenuItem onClick={flip}>
+                    <EyeOffIcon /> Take offline
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        )}
+      </TopBar>
       {!mine && (
-        <p className="rounded-xl bg-wait-soft p-3 text-wait">
-          This course belongs to {lesson.course.function_id ? "another function" : "everyone"}. An admin can change it.
+        <p className="flex items-center gap-2 rounded-2xl bg-wait-soft p-3.5 font-bold text-wait">
+          <LockIcon className="size-5 shrink-0" /> Only an admin can change this one.
         </p>
       )}
       <div className={cn("grid items-start gap-6 *:min-w-0 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]", !mine && "[&_form]:pointer-events-none")}>
-        <div className="xl:sticky xl:top-20">
+        {/* Cards and tasks do not need the video, so a phone gives them the whole screen. */}
+        <div className={cn("xl:sticky xl:top-6", (tab === "cards" || tab === "tasks") && "max-xl:hidden")}>
           <Desk
             lesson={lesson}
             player={player}
+            withStops={tab === "questions"}
             onTime={(second) => {
               time.current = second
             }}
@@ -249,15 +245,19 @@ function Editor({ lesson }: { lesson: EditLesson }) {
             onSettings={() => go("settings")}
           />
         </div>
-        <Tabs value={tab} onValueChange={(value) => go(value as string)} className="gap-4">
-          <TabsList className="h-11! w-full max-w-xl max-sm:justify-start max-sm:overflow-x-auto">
-            {tabs.map((item) => (
-              <TabsTrigger key={item.value} value={item.value} className="px-3">
-                {item.label} {item.n !== undefined && <span className="text-muted-foreground tabular-nums">{item.n}</span>}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          <TabsContent value="questions">
+        <div className="flex flex-col gap-4">
+          <Segments
+            label="Part of the lesson"
+            value={tab}
+            onChange={(value) => go(value)}
+            options={[
+              { value: "questions", label: `Questions ${lesson.questions.length}`, icon: <StepIcon leaf="understand" /> },
+              { value: "cards", label: `Cards ${lesson.cards.length}`, icon: <StepIcon leaf="remember" /> },
+              { value: "tasks", label: `Tasks ${lesson.tasks.length}`, icon: <StepIcon leaf="apply" /> },
+              { value: "settings", label: "Settings", icon: <SlidersHorizontalIcon /> },
+            ]}
+          />
+          {tab === "questions" && (
             <QuestionsTab
               lesson={lesson}
               open={open}
@@ -266,17 +266,13 @@ function Editor({ lesson }: { lesson: EditLesson }) {
               onAsk={setAsking}
               getTime={() => time.current}
             />
-          </TabsContent>
-          <TabsContent value="cards">
-            <CardsTab lesson={lesson} open={open} onOpen={(item) => go("cards", item)} />
-          </TabsContent>
-          <TabsContent value="tasks">
-            <TasksTab lesson={lesson} open={open} onOpen={(item) => go("tasks", item)} />
-          </TabsContent>
-          <TabsContent value="settings">
+          )}
+          {tab === "cards" && <CardsTab lesson={lesson} open={open} onOpen={(item) => go("cards", item)} />}
+          {tab === "tasks" && <TasksTab lesson={lesson} open={open} onOpen={(item) => go("tasks", item)} />}
+          {tab === "settings" && (
             <LessonSettings key={JSON.stringify([lesson.media_url, lesson.poster_url, lesson.captions_url])} lesson={lesson} player={player} />
-          </TabsContent>
-        </Tabs>
+          )}
+        </div>
       </div>
       <ImportDialog lessonId={lesson.id} open={importing} onOpenChange={setImporting} />
     </>

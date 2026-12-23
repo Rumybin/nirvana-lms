@@ -44,7 +44,7 @@ export function SkillSelect({ id, value, onChange }: { id: string; value: string
           </NativeSelectOption>
         ))}
       </NativeSelect>
-      {!value && <FieldDescription>Without a skill it does not count on the skill map.</FieldDescription>}
+      {!value && <FieldDescription>Without a skill it does not count.</FieldDescription>}
     </Field>
   )
 }
@@ -77,54 +77,57 @@ export function FunctionSelect({
   )
 }
 
+type Removal = { path: string; name: string; children: ReactNode; onDone?: () => void }
+
 /** Asks once, then removes the row. The message that follows has an undo button. */
-export function RemoveButton({
+export function RemoveDialog({
   path,
   name,
   children,
-  label,
   onDone,
-}: {
-  path: string
-  name: string
-  children: ReactNode
-  label?: string
-  onDone?: () => void
-}) {
-  const [open, setOpen] = useState(false)
+  open,
+  onOpenChange,
+}: Removal & { open: boolean; onOpenChange: (open: boolean) => void }) {
   const remove = useSave({
     done: "Removed",
     onDone: () => {
-      setOpen(false)
+      onOpenChange(false)
       onDone?.()
     },
   })
+  return (
+    <AlertDialog open={open} onOpenChange={onOpenChange}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Remove “{name}”?</AlertDialogTitle>
+          <AlertDialogDescription>{children}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Keep it</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate({ path, method: "DELETE" })}>
+            Remove
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+export function RemoveButton({ label, ...removal }: Removal & { label?: string }) {
+  const [open, setOpen] = useState(false)
   return (
     <>
       <Button
         type="button"
         variant="ghost"
-        size={label ? "lg" : "icon-lg"}
+        size={label ? "xl" : "icon-lg"}
         className="text-muted-foreground hover:text-destructive"
-        aria-label={label ? undefined : `Remove ${name}`}
+        aria-label={label ? undefined : `Remove ${removal.name}`}
         onClick={() => setOpen(true)}
       >
         <Trash2Icon data-icon={label ? "inline-start" : undefined} /> {label}
       </Button>
-      <AlertDialog open={open} onOpenChange={setOpen}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Remove “{name}”?</AlertDialogTitle>
-            <AlertDialogDescription>{children}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Keep it</AlertDialogCancel>
-            <AlertDialogAction variant="destructive" disabled={remove.isPending} onClick={() => remove.mutate({ path, method: "DELETE" })}>
-              Remove
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+      <RemoveDialog {...removal} open={open} onOpenChange={setOpen} />
     </>
   )
 }

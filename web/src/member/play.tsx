@@ -1,10 +1,11 @@
-import { ButtonLink } from "@/components/button-link"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { cn } from "cn"
 import { CheckIcon, RotateCcwIcon, ShuffleIcon, XIcon } from "lucide-react"
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react"
-import { useSearchParams } from "react-router"
+import { useLocation, useNavigate, useSearchParams } from "react-router"
 
+import { Scene } from "@/components/art"
+import { ButtonLink } from "@/components/button-link"
 import { CloverMark } from "@/components/clover"
 import { Button } from "@/components/ui/button"
 import { cardsQuery, learnQuery, type CardItem } from "@/lib/api"
@@ -33,6 +34,8 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
   const [flipped, setFlipped] = useState(false)
   const [drag, setDrag] = useState(0)
   const start = useRef<{ x: number; y: number } | null>(null)
+  const navigate = useNavigate()
+  const { key: visit } = useLocation()
   const total = deck.cards.length
   const done = total - queue.length
   const card = queue[0]
@@ -91,11 +94,17 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
 
   const face = "flip-face absolute inset-0 flex flex-col rounded-3xl p-6 shadow-lg md:p-9"
   return (
-    <div className="flex min-h-dvh flex-col scene md:min-h-[calc(100dvh-3.75rem)]">
+    <div className="flex min-h-dvh flex-col scene">
       <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-4 pt-3 md:pt-6">
-        <ButtonLink to="/learn/cards" variant="glass" size="icon-lg" className="size-11 shrink-0" aria-label="Stop and go back">
-          <XIcon />
-        </ButtonLink>
+        <Button
+          variant="glass"
+          size="icon-lg"
+          className="size-11 shrink-0 rounded-full"
+          aria-label="Stop and go back"
+          onClick={() => void (visit === "default" ? navigate("/learn/cards") : navigate(-1))}
+        >
+          <XIcon className="size-5" />
+        </Button>
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <div className="flex justify-between gap-3 text-sm">
             <h1 className="truncate font-sans font-bold tracking-normal">{deck.title}</h1>
@@ -115,7 +124,7 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
         <Button
           variant="glass"
           size="icon-lg"
-          className="size-11 shrink-0"
+          className="size-11 shrink-0 rounded-full"
           aria-label="Shuffle"
           disabled={queue.length < 2}
           onClick={() => {
@@ -123,7 +132,7 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
             setFlipped(false)
           }}
         >
-          <ShuffleIcon />
+          <ShuffleIcon className="size-5" />
         </Button>
       </div>
 
@@ -147,7 +156,7 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
                     <span className="sr-only">Question: </span>
                     {card.front}
                   </p>
-                  <p className="text-sm text-muted-foreground">Say the answer first, then tap.</p>
+                  <p className="text-sm text-muted-foreground">Say it, then tap.</p>
                 </div>
                 <div className={cn(face, "rotate-y-180 bg-petal text-scene-from")} aria-hidden={!flipped}>
                   <p className="text-sm font-bold">{card.front}</p>
@@ -184,13 +193,11 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
         </div>
       ) : (
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 px-5 py-10 text-center">
-          <CloverMark className="size-20 animate-in text-petal duration-700 ease-out zoom-in-50 spin-in-90" />
-          <h2 className="text-3xl md:text-4xl">{total === 0 ? "Nothing to practice here" : "Deck done"}</h2>
+          <Scene name="rest" className="max-w-64 animate-in duration-500 ease-out zoom-in-75" />
+          <h2 className="text-4xl">{total === 0 ? "Nothing to practice here" : "Deck done"}</h2>
           {total > 0 && (
             <p className="text-lg text-paper/85">
-              {missed.size === 0
-                ? `You knew all ${count(total, "card")} at once. They rest for a few days now.`
-                : `You knew ${total - missed.size} of ${total} at once. The rest come back sooner.`}
+              {missed.size === 0 ? `You knew all ${count(total, "card")} at once.` : `You knew ${total - missed.size} of ${total} at once.`}
             </p>
           )}
           <div className="grid w-full gap-2">
@@ -200,7 +207,7 @@ function Session({ deck: given, again }: { deck: Deck; again: () => void }) {
               </Button>
             )}
             <ButtonLink to="/learn/cards" variant={total > 0 ? "glass" : "paper"} size="xl">
-              Choose another deck
+              Other decks
             </ButtonLink>
           </div>
         </div>

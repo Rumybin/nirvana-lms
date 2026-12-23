@@ -130,7 +130,7 @@ func Diagnose(c Cell, a Around) Finding {
 
 	case share(c.Understand, c.Started) < enough:
 		f.Cause, f.Leaf, lost = Lesson, "understand", c.Started-c.Understand
-		f.Title = fmt.Sprintf("The lesson for “%s” does not land", a.Skill)
+		f.Title = fmt.Sprintf("The lesson for “%s” is not clear", a.Skill)
 		f.Why = fmt.Sprintf("%d of %d people in %s did not get it at the first try.",
 			c.Started-c.Understand, c.Started, a.Function)
 		if c.SureWrong > 0 {
