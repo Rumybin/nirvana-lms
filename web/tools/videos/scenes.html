@@ -1,0 +1,304 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Raleway;
+    font-weight: 800;
+    src: url(../../node_modules/@fontsource/raleway/files/raleway-latin-800-normal.woff2);
+  }
+  @font-face {
+    font-family: Lato;
+    font-weight: 400;
+    src: url(../../node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2);
+  }
+  @font-face {
+    font-family: Lato;
+    font-weight: 700;
+    src: url(../../node_modules/@fontsource/lato/files/lato-latin-700-normal.woff2);
+  }
+  body {
+    margin: 0;
+    background: #33000a;
+  }
+  svg {
+    display: block;
+    font-variant-numeric: lining-nums;
+  }
+</style>
+<svg id="stage" width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+  const LEAF = "M0 0C-5-9-21-12-22-25-23-35-9-38 0-28 9-38 23-35 22-25 21-12 5-9 0 0Z"
+  const clamp = (x) => Math.max(0, Math.min(1, x))
+  const out = (x) => 1 - Math.pow(1 - clamp(x), 3)
+  const inOut = (x) => {
+    x = clamp(x)
+    return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
+  }
+  const rise = (t, at, length = 0.6) => out((t - at) / length)
+  const between = (t, from, to, fade = 0.35) => Math.min(out((t - from) / fade), 1 - out((t - to + fade) / fade))
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+
+  const clover = (x, y, scale, fill, opacity = 1, turn = 0) =>
+    `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${scale})" fill="${fill}" opacity="${opacity}">` +
+    [45, 135, 225, 315].map((a) => `<path d="${LEAF}" transform="rotate(${a}) translate(0 -1.5)"/>`).join("") +
+    `</g>`
+
+  const text = (x, y, value, { size = 46, weight = 400, fill = "#fefcf9", anchor = "start", family, opacity = 1, line = 1.24, max } = {}) => {
+    const lines = []
+    let row = ""
+    for (const word of value.split(" ")) {
+      if (max && (row + " " + word).trim().length > max) {
+        lines.push(row)
+        row = word
+      } else row = (row + " " + word).trim()
+    }
+    lines.push(row)
+    return (
+      `<text x="${x}" y="${y}" font-family="${family ?? (weight === 800 ? "Raleway" : "Lato")}" font-weight="${weight}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" opacity="${opacity}"${weight === 800 ? ' letter-spacing="-1"' : ""}>` +
+      lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * line : 0}">${esc(l)}</tspan>`).join("") +
+      `</text>`
+    )
+  }
+
+  const backdrop = (t, shift = 0) => {
+    let grid = ""
+    for (let x = -80 - (shift % 80); x < 1360; x += 80) grid += `<path d="M${x} 0V720"/>`
+    for (let y = 0; y <= 720; y += 80) grid += `<path d="M0 ${y}H1280"/>`
+    return (
+      `<defs><linearGradient id="scene" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33000a"/><stop offset=".55" stop-color="#76000c"/><stop offset="1" stop-color="#a80a2e"/></linearGradient>
+      <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#fffefc"/><stop offset="1" stop-color="#e6e3e9"/></linearGradient></defs>
+      <rect width="1280" height="720" fill="url(#scene)"/><g stroke="#fff" stroke-opacity=".07" fill="none">${grid}</g>` +
+      clover(1190 - shift * 0.12, 110, 6.2, "#fff", 0.06, t * 1.5)
+    )
+  }
+
+  const title = (t, from, to, big, small, max = 24) => {
+    const o = between(t, from, to, 0.4)
+    if (o <= 0) return ""
+    const y = 18 * (1 - rise(t, from, 0.7))
+    return (
+      `<g opacity="${o}" transform="translate(0 ${y})">${clover(640, 214, 1.9 + 0.25 * rise(t, from, 0.9), "#f0596f", 1, -90 * (1 - rise(t, from, 1)))}` +
+      text(640, 392, big, { size: 92, weight: 800, anchor: "middle", max, line: 1.08 }) +
+      (small ? text(640, big.length > 24 ? 560 : 470, small, { size: 48, anchor: "middle", fill: "#f6d5dc" }) : "") +
+      `</g>`
+    )
+  }
+
+  // Large marks for the seven steps, drawn in a 200 by 200 box.
+  const marks = {
+    signup: `<rect x="14" y="42" width="172" height="116" rx="16" fill="#76000c"/><circle cx="64" cy="88" r="20" fill="#fefcf9"/><path d="M32 136c4-20 18-28 32-28s28 8 32 28z" fill="#fefcf9"/><path d="M114 82h50M114 104h50M114 126h32" stroke="#f0596f" stroke-width="10" stroke-linecap="round"/>`,
+    applied: `<path d="M20 104 180 34 128 172 96 118Z" fill="#93001e"/><path d="M96 118 180 34 78 108Z" fill="#f0596f"/><path d="M78 108 82 158 96 118Z" fill="#5c000f"/>`,
+    accepted: `<path d="M22 48a18 18 0 0 1 18-18h120a18 18 0 0 1 18 18v66a18 18 0 0 1-18 18H92l-38 36v-36H40a18 18 0 0 1-18-18z" fill="#93001e"/><path d="M66 82l24 24 46-48" fill="none" stroke="#fefcf9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`,
+    approved: `<rect x="30" y="18" width="116" height="160" rx="10" fill="#93001e"/><path d="M52 52h72M52 78h72M52 104h44" stroke="#f6d5dc" stroke-width="9" stroke-linecap="round"/><path d="M50 150c12-22 18-18 20-6s10 8 18-8 12 4 26 2" fill="none" stroke="#fefcf9" stroke-width="7" stroke-linecap="round"/><circle cx="146" cy="138" r="38" fill="#f0596f" stroke="#fefcf9" stroke-width="7"/><path d="M130 138l12 12 22-24" fill="none" stroke="#fefcf9" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`,
+    realized: `<circle cx="100" cy="106" r="72" fill="#93001e"/><path d="M28 106h144M100 34c-44 44-44 100 0 144M100 34c44 44 44 100 0 144" fill="none" stroke="#f6d5dc" stroke-width="7"/><path d="M126 22a30 30 0 0 1 30 30c0 22-30 48-30 48S96 74 96 52a30 30 0 0 1 30-30z" fill="#f0596f" stroke="#fefcf9" stroke-width="7"/><circle cx="126" cy="51" r="10" fill="#fefcf9"/>`,
+    finished: `<path d="M48 24v156" stroke="#5c000f" stroke-width="14" stroke-linecap="round"/><path d="M55 32h112l-26 36 26 36H55z" fill="#93001e"/><path d="M78 56h44M78 80h32" stroke="#fefcf9" stroke-width="9" stroke-linecap="round"/>`,
+    completed: `<rect x="34" y="32" width="132" height="150" rx="14" fill="#93001e"/><rect x="68" y="18" width="64" height="30" rx="10" fill="#5c000f"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M56 82l9 9 16-18M56 118l9 9 16-18M56 154l9 9 16-18" stroke="#f0596f" stroke-width="9"/><path d="M98 84h46M98 120h46M98 156h32" stroke="#fefcf9" stroke-width="9"/></g>`,
+  }
+
+  const student = (x, y, scale, { shirt = "#fefcf9", skin = "#e9b99a", hair = "#2a0a10", lean = 0, bag = true } = {}) =>
+    `<g transform="translate(${x} ${y}) scale(${scale}) rotate(${lean})">
+      ${bag ? `<rect x="-46" y="42" width="30" height="70" rx="12" fill="#f0596f"/>` : ""}
+      <path d="M-40 140V74a40 40 0 0 1 80 0v66z" fill="${shirt}"/><rect x="-10" y="16" width="20" height="26" fill="${skin}"/>
+      <circle cy="0" r="28" fill="${skin}"/><path d="M-30 2c-4-26 10-38 30-38s34 14 30 36c-6-14-16-18-28-18s-24 4-32 20z" fill="${hair}"/></g>`
+
+  // From sign-up to completed.
+  const steps = [
+    ["signup", "Sign up", "A student opens an account on aiesec.org.", 3],
+    ["applied", "Applied", "They apply to an opportunity.", 7],
+    ["accepted", "Accepted", "The host says yes. Nothing is signed yet.", 11],
+    ["approved", "Approved", "The contract is signed and the fee is paid.", 15],
+    ["realized", "Realized", "They arrive, and the exchange starts.", 20],
+    ["finished", "Finished", "The last day of the exchange.", 24],
+    ["completed", "Completed", "The debrief and the survey are done.", 28],
+  ]
+  const GAP = 420
+  const roadY = (x) => 560 + Math.sin(x / 210) * 34
+
+  function route(t) {
+    let at = 0
+    steps.forEach((s, i) => {
+      if (i) at += inOut((t - s[3] + 0.15) / 0.9)
+    })
+    const camera = at * GAP
+    const sx = (i) => 640 + i * GAP - camera
+    let svg = backdrop(t, camera)
+    const visible = between(t, 2.7, 33.2, 0.5)
+    if (visible > 0) {
+      let done = "",
+        rest = ""
+      for (let x = -900; x <= 6 * GAP + 900; x += 20) {
+        const px = 640 + x - camera
+        if (px < -40 || px > 1320) continue
+        const point = `${px.toFixed(1)} ${roadY(x).toFixed(1)} `
+        if (x <= camera) done += point
+        if (x >= camera - 20) rest += point
+      }
+      svg += `<g opacity="${visible}"><polyline points="${rest}" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="7" stroke-dasharray="2 22" stroke-linecap="round"/><polyline points="${done}" fill="none" stroke="#f0596f" stroke-width="9" stroke-linecap="round"/>`
+      steps.forEach((s, i) => {
+        const x = sx(i)
+        if (x < -200 || x > 1480) return
+        const reached = clamp(at - i + 1)
+        const y = roadY(i * GAP)
+        svg += `<circle cx="${x}" cy="${y}" r="25" fill="${reached >= 1 ? "#fefcf9" : "#76000c"}" stroke="#fefcf9" stroke-opacity="${reached >= 1 ? 1 : 0.5}" stroke-width="5"/>`
+        if (reached >= 1) svg += clover(x, y, 0.46, "#93001e", rise(t, s[3] + 0.5))
+        svg += text(x, y + 84, s[1], { size: 42, weight: 700, anchor: "middle", opacity: Math.abs(at - i) < 0.5 ? 1 : 0.62 })
+      })
+      const wave = Math.abs(at - Math.round(at)) > 0.02 ? Math.sin(t * 16) * 5 : 0
+      svg += student(640, roadY(camera) - 118 + wave, 0.62) + `</g>`
+      steps.forEach((s, i) => {
+        const end = i < 6 ? steps[i + 1][3] : 33.2
+        const o = between(t, s[3], end, 0.3)
+        if (o <= 0) return
+        const y = 26 * (1 - rise(t, s[3], 0.6))
+        svg +=
+          `<g opacity="${o}" transform="translate(0 ${y})"><rect x="90" y="56" width="1100" height="312" rx="30" fill="url(#sheet)"/>
+          <g transform="translate(140 108) scale(${0.95 + 0.09 * rise(t, s[3] + 0.1, 0.7)})">${marks[s[0]]}</g>` +
+          text(410, 176, s[1], { size: 92, weight: 800, fill: "#76000c" }) +
+          text(410, 252, s[2], { size: 50, fill: "#4a000d", max: 29 }) +
+          `</g>`
+      })
+    }
+    return svg + title(t, 0, 2.9, "From sign-up to completed", "One student, seven steps") + title(t, 33.1, 36.6, "Count a step only when it is done")
+  }
+
+  const bubble = (x, y, w, h, side, value, o, { fill = "#fefcf9", ink = "#4a000d", tag, max = 26 } = {}) => {
+    if (o <= 0) return ""
+    const tail = side === "left" ? `M${x + 70} ${y + h - 4}l-34 44 84-44z` : `M${x + w - 70} ${y + h - 4}l34 44-84-44z`
+    const grow = 0.92 + 0.08 * o
+    return (
+      `<g opacity="${o}" transform="translate(${(x + w / 2) * (1 - grow)} ${(y + h) * (1 - grow)}) scale(${grow})"><path d="${tail}" fill="${fill}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${fill}"/>` +
+      text(x + 40, y + 74, value, { size: 48, weight: 700, fill: ink, max }) +
+      (tag
+        ? `<rect x="${x + 36}" y="${y - 34}" width="${tag.length * 25 + 56}" height="66" rx="33" fill="#f0596f"/>` +
+          text(x + 64, y + 14, tag, { size: 44, weight: 700, fill: "#33000a" })
+        : "") +
+      `</g>`
+    )
+  }
+
+  // The first 30 seconds at a booth.
+  function booth(t) {
+    let svg = backdrop(t, t * 4)
+    const o = between(t, 2.8, 29.2, 0.5)
+    if (o > 0) {
+      const walk = inOut((t - 3.2) / 1.7)
+      const x = 1420 - 470 * walk
+      const hop = walk > 0 && walk < 1 ? Math.abs(Math.sin(t * 9)) * 9 : 0
+      svg +=
+        `<g opacity="${o}"><path d="M0 650h1280v70H0z" fill="#33000a" opacity=".55"/>
+        <path d="M70 226h330v26H70z" fill="#fefcf9"/><path d="M70 226l24-68h282l24 68z" fill="#f0596f"/><path d="M152 158l-14 68h66l6-68zm132 0l-6 0 6 68h66l-14-68z" fill="#fefcf9"/>
+        <path d="M84 250h12v400H84zM374 250h12v400h-12z" fill="#d3d1d6"/>` +
+        clover(235, 316, 1.15, "#f0596f", 0.9) +
+        student(235, 420, 1.18, { shirt: "#fefcf9", bag: false }) +
+        `<rect x="56" y="528" width="360" height="124" rx="12" fill="#fefcf9"/><rect x="56" y="528" width="360" height="26" rx="12" fill="#d3d1d6"/>` +
+        clover(236, 604, 0.8, "#93001e") +
+        student(x, 452 - hop, 1.28, { shirt: "#d3d1d6", skin: "#c98d68", lean: walk < 1 ? -3 : 0 })
+      const parts = [
+        [3, 11, "1", "Open with a question"],
+        [11, 20, "2", "Listen for one wish and one worry"],
+        [20, 29.2, "3", "End with one next step"],
+      ]
+      for (const [from, to, n, label] of parts) {
+        const p = between(t, from, to, 0.3)
+        svg +=
+          `<g opacity="${p}" transform="translate(${-20 * (1 - rise(t, from))} 0)"><circle cx="92" cy="76" r="38" fill="#fefcf9"/>` +
+          text(92, 93, n, { size: 50, weight: 800, fill: "#93001e", anchor: "middle" }) +
+          text(152, 93, label, { size: 54, weight: 800 }) +
+          `</g>`
+      }
+      svg += bubble(440, 132, 660, 112, "left", "Do you want to go abroad?", between(t, 5, 7.7), { max: 40 })
+      svg += bubble(740, 254, 340, 108, "right", "No, thanks.", between(t, 6.1, 7.7), { fill: "#d3d1d6" })
+      svg += bubble(430, 176, 620, 180, "left", "What would you like to try before you graduate?", between(t, 8, 11.2), { max: 25 })
+      svg += bubble(500, 214, 560, 120, "right", "I want to teach kids.", between(t, 11.7, 15.6), { fill: "#d3d1d6", tag: "Wish" })
+      svg += bubble(440, 214, 630, 180, "right", "But my English is not good enough.", between(t, 15.8, 20.2), {
+        fill: "#d3d1d6",
+        tag: "Worry",
+        max: 24,
+      })
+      svg += bubble(430, 150, 770, 180, "left", "Shall we compare two projects on Thursday at four?", between(t, 20.8, 25), { max: 30 })
+      const card = between(t, 25.1, 29.1)
+      if (card > 0) {
+        svg +=
+          `<g opacity="${card}" transform="translate(0 ${22 * (1 - rise(t, 25.1))})"><rect x="440" y="150" width="440" height="316" rx="28" fill="url(#sheet)"/><path d="M440 178a28 28 0 0 1 28-28h384a28 28 0 0 1 28 28v52H440z" fill="#f0596f"/>` +
+          text(476, 209, "Thursday, 16.00", { size: 46, weight: 700, fill: "#33000a" })
+        ;["One thing", "One day", "One time"].forEach((line, i) => {
+          const p = rise(t, 25.6 + i * 0.7, 0.4)
+          svg +=
+            `<g opacity="${p}"><path d="M480 ${282 + i * 66}l13 13 24-28" fill="none" stroke="#93001e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` +
+            text(540, 298 + i * 66, line, { size: 48, weight: 700, fill: "#4a000d" }) +
+            `</g>`
+        })
+        svg += `</g>`
+      }
+      svg += `</g>`
+    }
+    return svg + title(t, 0, 2.9, "The first 30 seconds at a booth", "", 21) + title(t, 29.1, 32.6, "Open. Listen. One next step.", "", 15)
+  }
+
+  // Find the narrowest step.
+  function funnel(t) {
+    const rows = [
+      ["Sign up", 200],
+      ["Applied", 120],
+      ["Accepted", 30],
+      ["Approved", 24],
+    ]
+    let svg = backdrop(t, t * 4)
+    const o = between(t, 2.8, 22.2, 0.45)
+    if (o > 0) {
+      const found = rise(t, 17.2, 0.6)
+      svg +=
+        `<g opacity="${o}">` +
+        text(72, 96, "How many got through?", { size: 58, weight: 800, opacity: between(t, 2.8, 9.2, 0.3) }) +
+        text(72, 96, "Divide each step by the one before it", { size: 56, weight: 800, opacity: between(t, 9.1, 17.1, 0.3) }) +
+        text(72, 96, "Only 1 in 4 got through here", { size: 58, weight: 800, opacity: between(t, 17.1, 22.4, 0.3) })
+      rows.forEach(([label, n], i) => {
+        const y = 168 + i * 138
+        const p = rise(t, 3.3 + i * 0.9, 1)
+        const dim = i === 1 || i === 2 ? 1 : 1 - 0.55 * found
+        svg +=
+          `<g opacity="${dim}">` +
+          text(72, y + 58, label, { size: 50, weight: 700, opacity: p }) +
+          `<rect x="330" y="${y}" width="${Math.max(0.1, (n / 200) * 640 * p)}" height="82" rx="10" fill="${i === 2 && found > 0.5 ? "#f0596f" : "#fefcf9"}"/>` +
+          text(330 + (n / 200) * 640 * p + 22, y + 60, String(Math.round(n * p)), { size: 56, weight: 800, opacity: p }) +
+          `</g>`
+        if (i === 0) return
+        const share = Math.round((n / rows[i - 1][1]) * 100) + "%"
+        const s = rise(t, 9.6 + (i - 1) * 2.1, 0.5)
+        const focus = i === 2 ? 1 + 0.1 * found : 1
+        svg +=
+          `<g opacity="${s * (i === 2 ? 1 : 1 - 0.6 * found)}" transform="translate(1150 ${y - 28}) scale(${focus * (0.9 + 0.1 * s)})"><rect x="-92" y="-40" width="184" height="80" rx="40" fill="${i === 2 && found > 0.5 ? "#f0596f" : "#33000a"}" stroke="#f0596f" stroke-width="4"/>` +
+          text(0, 19, share, { size: 54, weight: 800, anchor: "middle", fill: i === 2 && found > 0.5 ? "#33000a" : "#fefcf9" }) +
+          `</g>`
+      })
+      svg += `</g>`
+    }
+    const d = between(t, 22.1, 28.1, 0.4)
+    if (d > 0) {
+      svg += `<g opacity="${d}">` + text(72, 108, "Turn it into one line", { size: 62, weight: 800 })
+      ;[
+        ["Action", "Call the 12 quiet applicants"],
+        ["Owner", "oGV"],
+        ["Date", "Friday"],
+      ].forEach(([label, value], i) => {
+        const p = rise(t, 22.6 + i * 1.1, 0.6)
+        svg +=
+          `<g opacity="${p}" transform="translate(${-36 * (1 - p)} 0)"><rect x="72" y="${176 + i * 166}" width="1136" height="138" rx="26" fill="url(#sheet)"/><path d="M72 ${202 + i * 166}a26 26 0 0 1 26-26h216v138H98a26 26 0 0 1-26-26z" fill="#f0596f"/>` +
+          text(110, 262 + i * 166, label, { size: 50, weight: 700, fill: "#33000a" }) +
+          text(356, 264 + i * 166, value, { size: 58, weight: 800, fill: "#76000c" }) +
+          `</g>`
+      })
+      svg += `</g>`
+    }
+    return (
+      svg + title(t, 0, 2.9, "Find the narrowest step", "A good total can hide a weak step") + title(t, 28, 30.6, "One action. One owner. One date.")
+    )
+  }
+
+  const scenes = { route, booth, funnel }
+  window.draw = (name, t) => {
+    document.getElementById("stage").innerHTML = scenes[name](t)
+  }
+  const query = new URLSearchParams(location.search)
+  if (query.get("scene")) draw(query.get("scene"), Number(query.get("t") ?? 0))
+</script>

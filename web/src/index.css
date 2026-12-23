@@ -1,0 +1,191 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource/lato/latin-400.css";
+@import "@fontsource/lato/latin-700.css";
+@import "@fontsource/raleway/latin-800.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Lato", system-ui, sans-serif;
+  --font-heading: "Raleway", "Lato", sans-serif;
+  --color-scene-from: var(--scene-from);
+  --color-scene-mid: var(--scene-mid);
+  --color-scene-to: var(--scene-to);
+  --color-petal: var(--petal);
+  --color-paper: var(--paper);
+  --color-silver: var(--silver);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-wait: var(--wait);
+  --color-wait-soft: var(--wait-soft);
+  --color-wait-line: var(--wait-line);
+  --color-leaf-empty: var(--leaf-empty);
+  --color-leaf-dim: var(--leaf-dim);
+  --color-context: var(--context);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* An admin picks --brand. Every red on the site follows it. */
+:root {
+  --brand: #93001e;
+  --scene-from: #33000a;
+  --scene-mid: #76000c;
+  --scene-to: #a80a2e;
+  --petal: #f0596f;
+  --paper: #fefcf9;
+  --silver: #d3d1d6;
+  --good: #17694a;
+  --good-soft: #e2f0e9;
+  --wait: #855000;
+  --wait-soft: #fdf1da;
+  --wait-line: #d98a00;
+  --leaf-empty: #e3dee6;
+  --leaf-dim: color-mix(in oklab, var(--scene-mid) 82%, white);
+  --context: #9a8fa1;
+  --background: #f5f3f6;
+  --foreground: #2a1015;
+  --card: #fffefd;
+  --card-foreground: var(--foreground);
+  --popover: #fffefd;
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: #ffffff;
+  --secondary: #ebe7ee;
+  --secondary-foreground: #3a1a20;
+  --muted: #efecf1;
+  --muted-foreground: #6a585f;
+  --accent: color-mix(in oklab, var(--brand) 9%, #fffefd);
+  --accent-foreground: var(--scene-from);
+  --destructive: #b3151b;
+  --border: #e1dce4;
+  --input: #cbc4cf;
+  --ring: color-mix(in oklab, var(--brand) 60%, white);
+  --radius: 0.7rem;
+  --sidebar: var(--scene-from);
+  --sidebar-foreground: #f4e8eb;
+  --sidebar-primary: var(--paper);
+  --sidebar-primary-foreground: var(--scene-from);
+  --sidebar-accent: rgb(255 255 255 / 0.13);
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgb(255 255 255 / 0.14);
+  --sidebar-ring: var(--petal);
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root {
+    --scene-from: oklch(from var(--brand) 0.205 min(c, 0.085) h);
+    --scene-mid: oklch(from var(--brand) 0.355 min(c, 0.145) h);
+    --scene-to: oklch(from var(--brand) 0.465 min(c * 1.1, 0.185) h);
+    --petal: oklch(from var(--brand) 0.68 min(c, 0.18) h);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    font-variant-numeric: lining-nums;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-extrabold tracking-tight text-balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility scene {
+  color: var(--paper);
+  background:
+    linear-gradient(rgb(255 255 255 / 0.055) 1px, transparent 1px) 0 0 / 100% 2.5rem,
+    linear-gradient(90deg, rgb(255 255 255 / 0.055) 1px, transparent 1px) 0 0 / 2.5rem 100%,
+    linear-gradient(135deg, var(--scene-from), var(--scene-mid) 58%, var(--scene-to));
+}
+
+@utility sheet {
+  color: var(--foreground);
+  background: linear-gradient(165deg, #fffefc 30%, #eae7ed);
+}
+
+@utility flip-scene {
+  perspective: 1400px;
+}
+
+@utility flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@utility leaf {
+  transition: transform 700ms var(--ease-out);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6rem);
+    background-color: var(--accent);
+  }
+}
+
+@utility arrive {
+  animation: arrive 600ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

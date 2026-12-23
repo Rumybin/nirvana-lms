@@ -1,0 +1,99 @@
+# Nirvana Learning
+
+A learning site for a local committee: short lessons, cards that come back in time, field tasks, and an admin side that says what to do next.
+
+Made by Muhammad Bintang Jalaluddin Rumy for the MB/TL 2027 LMS challenge. It is an applicant's work, not an official AIESEC in Surabaya site. The people and numbers in the sample are invented.
+
+## The idea
+
+Everything hangs on one thing: a **skill**. Questions, cards, field tasks, notes and events all belong to a skill, and every person grows a clover for it.
+
+| Leaf | It grows when | If people stop here |
+| --- | --- | --- |
+| Understand | 70% of the questions were right at the first try | Fix the lesson, or add an example for that function |
+| Remember | 60% of the cards were known again after 3 days or more | Bring the cards back before the next event |
+| Use | the member sent proof from the field | Give them a moment to use it |
+| Proven | a team lead saw it and confirmed | Ask the lead to answer |
+
+When a function has all four leaves and its result is still behind plan, the site says so: this is not a training problem. Admins can change the names and the limits.
+
+## What it does
+
+| For | Page | What it does |
+| --- | --- | --- |
+| Members | Today | Cards that are due, the next lesson, field tasks, coming events |
+| | Courses | Course, topic, lesson. Videos stop for questions and a wrong answer is explained before the next try |
+| | Cards | Decks by due today, topic, function, skill or event. Works offline and sends the answers later |
+| | Skills | The clover for each skill, and the member's own progress as CSV |
+| Admins and team leads | Overview | One decision for this week with its evidence, and answers as they come in |
+| | Skill map | Every skill for every function |
+| | Feedback | Questions that mislead, and notes from members without a name |
+| | Courses | Lessons, questions, cards and tasks. Import from Excel, CSV or Google Sheets |
+| | Field checks | Proof that waits for a lead |
+| | Calendar | Events that bring cards back |
+| | People, Data, Site | Roles, exports, results, history with undo, look and settings |
+
+Visitors open their own copy of the sample, so a public link stays safe to play with. A copy is deleted after three days.
+
+## Run it
+
+You need Go 1.27 and Node 24. Postgres is downloaded and started for you.
+
+```
+cd api && go run ./cmd/dev
+cd web && npm install && npm run dev
+```
+
+Open http://localhost:5173.
+
+## Test it
+
+```
+cd api && go test ./...
+cd web && npm test && npm run lint && npm run e2e
+```
+
+The browser tests need `npx playwright install chromium` once.
+
+## How it is built
+
+| Part | Choice | Why |
+| --- | --- | --- |
+| `web/` | React, TypeScript, Vite, Tailwind, shadcn/ui, Recharts | The admin side is a separate bundle, so members on a phone do not download it |
+| `api/` | Go, chi, pgx | Marks answers on the server, imports sheets and works out the decisions |
+| Database | Postgres | One schema, `lms`. It works with any Postgres |
+
+The answer key never reaches the browser before someone answers. Sessions are random, stored as hashes, and sent in an HttpOnly cookie. Every query is limited to the visitor's workspace.
+
+## Put it online
+
+`vercel.json` runs both parts on one address.
+
+1. Create a Postgres database. On Supabase, copy the address of the **transaction pooler** (port 6543).
+2. Import this repository in Vercel and set the variables below.
+3. Deploy. The tables and the sample are created at the first start.
+
+| Variable | Meaning |
+| --- | --- |
+| `DATABASE_URL` | The address of the database |
+| `OWNER_CODE` | Optional, 20 characters or more. Turns a sample copy into a workspace that stays |
+
+It also runs as one program on a server of your own. `WEB_DIR` lets the API serve the built pages:
+
+```
+cd web && npm run build
+cd ../api && go build -o nirvana ./cmd/server
+DATABASE_URL=... WEB_DIR=../web/dist PORT=8080 ./nirvana
+```
+
+Put it behind a proxy that sets `X-Real-Ip` and `X-Forwarded-Proto`.
+
+## Limits
+
+- Files up to 4 MB are kept in the database. Put longer videos on YouTube as unlisted. They still stop for questions.
+- Videos from Google Drive play, but cannot stop for a question.
+- Members join with a code and have no password. A lost phone needs a new link from an admin.
+
+## Credits
+
+Lato and Raleway are under the Open Font License. Icons are from Lucide (ISC).

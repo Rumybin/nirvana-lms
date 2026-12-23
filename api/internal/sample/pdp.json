@@ -1,0 +1,263 @@
+{
+  "title": "Talent Analytics: PDP and KPI setting",
+  "heading": [
+    "Setting",
+    "PDP & KPI"
+  ],
+  "video": {
+    "src": "media/pdp.mp4",
+    "poster": "media/pdp.jpg",
+    "captions": "media/pdp.vtt"
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Which of these can be considered a KPI?",
+      "options": {
+        "A": "# of weekly meetings attended",
+        "B": "# of O2Os with Team Leader",
+        "C": "% of LoA created",
+        "D": "% of Motivation Letters created",
+        "E": "# of LC Summits attended"
+      },
+      "answer": "C",
+      "explanation": "A KPI measures an output that moves the target. Attending meetings or O2Os is an activity, not a result.",
+      "level": "Understand",
+      "stop": 10.6
+    },
+    {
+      "id": "Q5",
+      "text": "How many KPIs should be set each month?",
+      "options": {
+        "A": "3 main KPIs + a maximum of 5 individual KPIs",
+        "B": "5 main KPIs + a maximum of 5 individual KPIs",
+        "C": "3 main KPIs + a maximum of 3 individual KPIs",
+        "D": "3 main KPIs + a maximum of 2 individual KPIs",
+        "E": "4 main KPIs + a maximum of 2 individual KPIs"
+      },
+      "answer": "A",
+      "explanation": "Each month has 3 main KPIs, plus up to 5 individual KPIs.",
+      "level": "Remember",
+      "stop": 10.6
+    },
+    {
+      "id": "Q4",
+      "text": "Which formula should be used to write an action step?",
+      "options": {
+        "A": "What you do + Why that action + How you do it",
+        "B": "When you do it + Why that action + Minimum of output",
+        "C": "What you do + When you do it + Minimum of output",
+        "D": "What you do + Why that action + When you do it",
+        "E": "What you do + Why that action + Minimum of output"
+      },
+      "answer": "E",
+      "explanation": "An action step states the action, the reason for it, and the minimum output that shows it was done.",
+      "level": "Remember",
+      "stop": 10.6
+    },
+    {
+      "id": "Q7",
+      "text": "What is the primary function of a PDP?",
+      "options": {
+        "A": "To document all tasks completed in a month",
+        "B": "To align individual growth actions with measurable performance targets",
+        "C": "To evaluate the team's performance as a whole",
+        "D": "To summarise the challenges faced during the month",
+        "E": "To justify unmet targets with context"
+      },
+      "answer": "B",
+      "explanation": "The PDP links what a member does to grow with targets that can be measured, not a list of tasks.",
+      "level": "Understand",
+      "stop": 15.4
+    },
+    {
+      "id": "Q6",
+      "text": "How often should a PDP be reviewed?",
+      "options": {
+        "A": "Only once",
+        "B": "Every year",
+        "C": "Only when facing a problem",
+        "D": "Monthly",
+        "E": "Never, once it is written"
+      },
+      "answer": "D",
+      "explanation": "The PDP is a monthly tool, so it is reviewed every month.",
+      "level": "Remember",
+      "stop": 15.4
+    },
+    {
+      "id": "Q3",
+      "text": "In the PDP, when should the evaluation be conducted, and by whom?",
+      "options": {
+        "A": "At the start of the PDP, by Talent Management, to set expectations",
+        "B": "At the end of the month, by the OCVP, to review team outcomes",
+        "C": "When the member has achieved the agreed KPI goals, by the Team Leader",
+        "D": "During weekly meeting checks, by the Team Leader",
+        "E": "At the end of the PDP, through self-evaluation by the member"
+      },
+      "answer": "C",
+      "explanation": "The Team Leader evaluates the PDP against the KPI goals that were agreed with the member.",
+      "level": "Remember",
+      "stop": 15.4
+    },
+    {
+      "id": "Q2",
+      "text": "When should team members tick the checklist for initial goal setting and the monthly debrief?",
+      "options": {
+        "A": "During the session",
+        "B": "Before the session",
+        "C": "After the weekly department meeting",
+        "D": "After completing the session with their Team Leader",
+        "E": "One day before the session"
+      },
+      "answer": "D",
+      "explanation": "The checklist is filled after the session with the Team Leader, so it records what was actually agreed.",
+      "level": "Remember"
+    },
+    {
+      "id": "Q8",
+      "text": "In a PDP, what shows meaningful progress?",
+      "options": {
+        "A": "A heavier workload than in previous months",
+        "B": "More activities completed",
+        "C": "Better consistency between planned actions and KPI achievement",
+        "D": "More frequent reporting updates",
+        "E": "Positive verbal feedback from stakeholders"
+      },
+      "answer": "C",
+      "explanation": "Progress means the planned actions are actually producing the KPI, not simply doing more.",
+      "level": "Understand"
+    }
+  ],
+  "cards": [
+    {
+      "id": "F01",
+      "front": "Is \"# of weekly meetings attended\" a KPI?",
+      "back": "No. It is an activity. A KPI measures an output, such as % of LoA created.",
+      "questions": [
+        "Q1"
+      ]
+    },
+    {
+      "id": "F02",
+      "front": "Activity or KPI: \"% of LoA created\"?",
+      "back": "KPI. It measures an output that moves the target.",
+      "questions": [
+        "Q1"
+      ]
+    },
+    {
+      "id": "F03",
+      "front": "When do you tick the checklist for initial goal setting and the monthly debrief?",
+      "back": "After completing the session with your Team Leader.",
+      "questions": [
+        "Q2"
+      ]
+    },
+    {
+      "id": "F04",
+      "front": "Who evaluates your PDP?",
+      "back": "Your Team Leader.",
+      "questions": [
+        "Q3"
+      ]
+    },
+    {
+      "id": "F05",
+      "front": "When is the PDP evaluated?",
+      "back": "When you have achieved the KPI goals agreed with your Team Leader.",
+      "questions": [
+        "Q3"
+      ]
+    },
+    {
+      "id": "F06",
+      "front": "What is the formula for an action step?",
+      "back": "What you do + Why that action + Minimum of output.",
+      "questions": [
+        "Q4"
+      ]
+    },
+    {
+      "id": "F07",
+      "front": "Which of these is NOT part of the action step formula: \"Why that action\" or \"When you do it\"?",
+      "back": "\"When you do it\". The formula is What + Why + Minimum of output.",
+      "questions": [
+        "Q4"
+      ]
+    },
+    {
+      "id": "F08",
+      "front": "In an action step, what does \"minimum of output\" mean?",
+      "back": "The smallest result that proves the action was done.",
+      "questions": [
+        "Q4"
+      ]
+    },
+    {
+      "id": "F09",
+      "front": "How many main KPIs are set each month?",
+      "back": "3 main KPIs.",
+      "questions": [
+        "Q5"
+      ]
+    },
+    {
+      "id": "F10",
+      "front": "What is the maximum number of individual KPIs per month?",
+      "back": "5 individual KPIs.",
+      "questions": [
+        "Q5"
+      ]
+    },
+    {
+      "id": "F11",
+      "front": "How often is a PDP reviewed?",
+      "back": "Monthly.",
+      "questions": [
+        "Q6"
+      ]
+    },
+    {
+      "id": "F12",
+      "front": "What is the primary function of a PDP?",
+      "back": "To align individual growth actions with measurable performance targets.",
+      "questions": [
+        "Q7"
+      ]
+    },
+    {
+      "id": "F13",
+      "front": "Is a PDP a list of everything you did this month?",
+      "back": "No. It links your growth actions to measurable targets.",
+      "questions": [
+        "Q7"
+      ]
+    },
+    {
+      "id": "F14",
+      "front": "What shows meaningful progress in a PDP?",
+      "back": "Better consistency between planned actions and KPI achievement.",
+      "questions": [
+        "Q8"
+      ]
+    },
+    {
+      "id": "F15",
+      "front": "\"I completed more activities than last month, so I progressed.\" True?",
+      "back": "Not necessarily. Progress means your actions are producing the KPI, not that you did more.",
+      "questions": [
+        "Q8"
+      ]
+    },
+    {
+      "id": "F16",
+      "front": "A member attended every meeting but reached none of their KPIs. Is that meaningful progress?",
+      "back": "No. Attendance is an activity; the planned actions did not lead to KPI achievement.",
+      "questions": [
+        "Q1",
+        "Q8"
+      ]
+    }
+  ]
+}

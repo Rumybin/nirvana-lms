@@ -1,0 +1,7 @@
+question id,question,option A,option B,option C,option D,option E,correct option,explanation shown after answer,stop at,skill
+Q1,"""Our sign-ups dropped, so we will post more."" What is missing in this line?",A reason,A date,The step where people stop,,,C,Name the step first. The action depends on it.,0:12,
+Q2,Which line can be checked after a week?,Do more follow-up,Call the 12 people who signed up since Monday,Be more active,,,B,It has a number and a time.,0:25,
+,,,,,,,,,,
+card id,front,back,linked question,,,,,,,
+C1,What do you name before you choose an action?,The step where people stop.,Q1,,,,,,,
+C2,What makes an action easy to check?,A number and a time.,Q2,,,,,,,

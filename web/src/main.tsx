@@ -1,0 +1,70 @@
+import { QueryClientProvider } from "@tanstack/react-query"
+import { StrictMode, Suspense } from "react"
+import { createRoot } from "react-dom/client"
+import { createBrowserRouter, RouterProvider } from "react-router"
+
+import "./index.css"
+import { Loading, RoutePage } from "@/components/states"
+import { Toaster } from "@/components/ui/toast"
+import { Enter, Join } from "@/entry/join"
+import { Landing } from "@/entry/landing"
+import { queryClient } from "@/lib/api"
+
+type MemberPages = typeof import("@/member")
+type AdminPages = typeof import("@/admin")
+
+// Members never download the admin pages, and the other way around.
+const member = (name: keyof MemberPages) => async () => ({ Component: (await import("@/member"))[name] })
+const admin = (name: keyof AdminPages) => async () => ({ Component: (await import("@/admin"))[name] })
+
+const router = createBrowserRouter([
+  {
+    errorElement: <RoutePage />,
+    hydrateFallbackElement: <Loading />,
+    children: [
+      { path: "/", element: <Landing /> },
+      { path: "/join/:code", element: <Join /> },
+      { path: "/enter/:code", element: <Enter /> },
+      {
+        path: "/learn",
+        lazy: member("MemberShell"),
+        children: [
+          { index: true, lazy: member("Today") },
+          { path: "courses", lazy: member("Courses") },
+          { path: "courses/:id", lazy: member("CoursePage") },
+          { path: "lessons/:id", lazy: member("LessonPage") },
+          { path: "cards", lazy: member("Cards") },
+          { path: "cards/play", lazy: member("Play") },
+          { path: "skills", lazy: member("Skills") },
+        ],
+      },
+      {
+        path: "/admin",
+        lazy: admin("AdminShell"),
+        children: [
+          { index: true, lazy: admin("Overview") },
+          { path: "map", lazy: admin("SkillMap") },
+          { path: "feedback", lazy: admin("Feedback") },
+          { path: "content", lazy: admin("ContentPage") },
+          { path: "content/:id", lazy: admin("LessonEditor") },
+          { path: "checks", lazy: admin("Checks") },
+          { path: "calendar", lazy: admin("Calendar") },
+          { path: "people", lazy: admin("People") },
+          { path: "data", lazy: admin("DataPage") },
+          { path: "site", lazy: admin("SitePage") },
+        ],
+      },
+    ],
+  },
+])
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <Suspense fallback={<Loading />}>
+        <RouterProvider router={router} />
+      </Suspense>
+      <Toaster />
+    </QueryClientProvider>
+  </StrictMode>
+)
