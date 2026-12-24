@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
-import { api, queryClient, type FunctionItem } from "@/lib/api"
+import { api, learnQuery, meQuery, queryClient, type FunctionItem } from "@/lib/api"
 
 function Sheet({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -114,28 +114,55 @@ export function Join() {
   )
 }
 
-export function Enter() {
-  const { code } = useParams()
+/** A link that does one thing and moves on. */
+function Through({ title, run }: { title: string; run: () => Promise<string> }) {
   const navigate = useNavigate()
   const started = useRef(false)
-  const { mutate, error } = useMutation({
-    mutationFn: () => api("/enter", "POST", { code }),
-    onSuccess: async () => {
-      queryClient.clear()
-      await navigate("/learn", { replace: true })
-    },
-  })
+  const { mutate, error } = useMutation({ mutationFn: run, onSuccess: (to) => navigate(to, { replace: true }) })
   useEffect(() => {
     if (!started.current) mutate()
     started.current = true
   }, [mutate])
   if (!error) return <Loading />
   return (
-    <Sheet title="This link has ended">
+    <Sheet title={title}>
       <p>{error.message}</p>
       <ButtonLink to="/" size="xl">
         First page
       </ButtonLink>
     </Sheet>
+  )
+}
+
+export function Enter() {
+  const { code } = useParams()
+  return (
+    <Through
+      title="This link has ended"
+      run={async () => {
+        await api("/enter", "POST", { code })
+        queryClient.removeQueries()
+        return "/learn"
+      }}
+    />
+  )
+}
+
+/** The link for the challenge. It opens the first lesson, in a sample when the visitor is new. */
+export function Module() {
+  return (
+    <Through
+      title="The module is not open"
+      run={async () => {
+        const me = await queryClient.fetchQuery({ ...meQuery, retry: false }).catch(() => null)
+        if (!me) {
+          await api("/sample", "POST", {})
+          queryClient.removeQueries()
+        }
+        const { courses } = await queryClient.fetchQuery(learnQuery)
+        const first = courses.flatMap((course) => course.topics.flatMap((topic) => topic.lessons))[0]
+        return first ? `/learn/lessons/${first.id}` : "/learn"
+      }}
+    />
   )
 }

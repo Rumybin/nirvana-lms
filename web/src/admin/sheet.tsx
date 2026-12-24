@@ -76,7 +76,11 @@ function Connect() {
               <CopyIcon data-icon="inline-start" /> Copy
             </Button>
           </Step>
-          <Step n={2} title="Paste it in your sheet" how="Extensions, Apps Script. Replace what is there, then save." />
+          <Step
+            n={2}
+            title="Paste it in your dashboard sheet"
+            how="Open that sheet, then Extensions, Apps Script. Replace what is there, then save."
+          />
           <Step n={3} title="Deploy it" how="Deploy, New deployment, Web app. Execute as: Me. Access: Anyone." />
           <Step n={4} title="Paste the link">
             <form

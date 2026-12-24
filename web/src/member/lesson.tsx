@@ -1,7 +1,7 @@
 import { Tabs } from "@base-ui/react/tabs"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { cn } from "cn"
-import { ArrowLeftIcon, CheckIcon, CircleHelpIcon, ExternalLinkIcon } from "lucide-react"
+import { ArrowLeftIcon, CheckIcon, CircleHelpIcon, DownloadIcon, ExternalLinkIcon } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { useLocation, useParams } from "react-router"
 
@@ -105,6 +105,13 @@ function Done({ answers, cards, lessonId, nextId }: { answers: boolean[]; cards:
             Next lesson
           </ButtonLink>
         )}
+        <a
+          href="/api/me/progress.csv"
+          download
+          className="mx-auto flex h-11 items-center gap-2 rounded-full px-4 font-bold underline-offset-4 hover:underline focus-visible:ring-3 focus-visible:ring-white/70 focus-visible:outline-none"
+        >
+          <DownloadIcon className="size-5" /> Your result as CSV
+        </a>
       </div>
     </section>
   )

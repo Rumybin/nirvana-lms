@@ -7,7 +7,7 @@ export const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, is
 export async function openSample(page: Page, side: "Open as a member" | "Open the admin side") {
   await page.goto("/")
   await page.getByRole("button", { name: side }).click()
-  await page.waitForURL(side === "Open as a member" ? "**/learn" : "**/admin")
+  await page.waitForURL(side === "Open as a member" ? "**/learn/lessons/*" : "**/admin")
 }
 
 export const read = <T>(page: Page, path: string) => page.evaluate(async (to) => (await fetch(`/api${to}`)).json(), path) as Promise<T>

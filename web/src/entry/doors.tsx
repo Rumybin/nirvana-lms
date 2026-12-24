@@ -12,7 +12,7 @@ export function Doors() {
   const me = useQuery({ ...meQuery, retry: false })
   const open = useMutation({
     mutationFn: async (to: string) => {
-      if (!me.data) await api("/sample", "POST", {})
+      if (!me.data && to !== "/module") await api("/sample", "POST", {})
       return to
     },
     onSuccess: async (to) => {
@@ -22,7 +22,7 @@ export function Doors() {
   })
   const isStaff = !me.data || me.data.person.role !== "member"
   const doors: { to: string; label: string; scene: SceneName }[] = [
-    { to: "/learn", label: me.data ? "Continue learning" : "Open as a member", scene: "watch" },
+    me.data ? { to: "/learn", label: "Continue learning", scene: "watch" } : { to: "/module", label: "Open as a member", scene: "watch" },
     ...(isStaff ? ([{ to: "/admin", label: "Open the admin side", scene: "flow" }] as const) : []),
   ]
   return (

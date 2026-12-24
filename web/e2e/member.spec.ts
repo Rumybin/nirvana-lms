@@ -1,12 +1,14 @@
+import { readFileSync } from "node:fs"
+
 import { expect, test } from "@playwright/test"
 
-import { jump, openLesson, openSample, phone, read, rightAnswer } from "./help"
+import { jump, openSample, phone, read, rightAnswer } from "./help"
 
 test.use(phone)
 
-test("the video stops for questions, explains a wrong answer and saves the lesson", async ({ page }) => {
-  await openSample(page, "Open as a member")
-  await openLesson(page, "HR Tools Education", "PDP and KPI setting")
+test("one link opens the module: the video stops, explains a wrong answer and saves the lesson", async ({ page }) => {
+  await page.goto("/module")
+  await expect(page.getByRole("heading", { level: 1, name: "PDP and KPI setting" })).toBeVisible()
   const panel = page.getByRole("region", { name: /Question \d of 8/ })
 
   await page.getByRole("button", { name: "Play the video" }).click()
@@ -36,7 +38,9 @@ test("the video stops for questions, explains a wrong answer and saves the lesso
   await expect(page.getByRole("heading", { name: "Lesson done" })).toBeVisible()
   await expect(page.getByText("7 of 8 right at once.")).toBeVisible()
 
-  const csv = await page.evaluate(async () => (await fetch("/api/me/progress.csv")).text())
+  const file = page.waitForEvent("download")
+  await page.getByRole("link", { name: "Your result as CSV" }).click()
+  const csv = readFileSync(await (await file).path(), "utf8")
   const line = csv.split("\n").find((row) => row.includes("PDP and KPI setting"))
   expect(line).toContain("finished")
   expect(line).toContain(",88,")

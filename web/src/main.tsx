@@ -6,7 +6,7 @@ import { createBrowserRouter, RouterProvider } from "react-router"
 import "./index.css"
 import { Loading, RoutePage } from "@/components/states"
 import { Toaster } from "@/components/ui/toast"
-import { Enter, Join } from "@/entry/join"
+import { Enter, Join, Module } from "@/entry/join"
 import { Landing } from "@/entry/landing"
 import { queryClient } from "@/lib/api"
 
@@ -24,6 +24,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Landing /> },
       { path: "/how", lazy: async () => ({ Component: (await import("@/entry/how")).How }) },
+      { path: "/module", element: <Module /> },
       { path: "/join/:code", element: <Join /> },
       { path: "/enter/:code", element: <Enter /> },
       {
