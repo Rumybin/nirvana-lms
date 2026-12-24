@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"slices"
@@ -98,11 +99,9 @@ func scope(r *http.Request) string {
 	return r.URL.Query().Get("function")
 }
 
-func (a *App) loadOverview(r *http.Request, function string) (overview, error) {
-	v := who(r)
+func (a *App) loadOverview(ctx context.Context, v viewer, function string) (overview, error) {
 	var o overview
-	var body string
-	err := a.db.QueryRow(r.Context(), `
+	err := a.load(ctx, &o, `
 		with `+leavesSQL+`, team as (
 			select id from lms.people where workspace_id = $1 and removed_at is null and function_id is not null
 				and ($4 = '' or function_id = nullif($4, '')::uuid)
@@ -165,11 +164,8 @@ func (a *App) loadOverview(r *http.Request, function string) (overview, error) {
 				'waiting', (select count(*) from lms.checks k join team on team.id = k.person_id where k.status = 'sent'),
 				'voices', (select count(*) from lms.voices o where o.workspace_id = $1 and o.answered_at is null
 					and ($4 = '' or o.function_id = nullif($4, '')::uuid))))`,
-		v.Workspace, v.Settings.UnderstandAt, v.Settings.RememberAt, function).Scan(&body)
+		v.Workspace, v.Settings.UnderstandAt, v.Settings.RememberAt, function)
 	if err != nil {
-		return o, err
-	}
-	if err := json.Unmarshal([]byte(body), &o); err != nil {
 		return o, err
 	}
 	o.read(function)
@@ -299,7 +295,7 @@ func leafShare(cells []cellFacts, skill string, function *string, leaf string) f
 }
 
 func (a *App) insight(w http.ResponseWriter, r *http.Request) error {
-	o, err := a.loadOverview(r, scope(r))
+	o, err := a.loadOverview(r.Context(), who(r), scope(r))
 	if err != nil {
 		return err
 	}
@@ -309,8 +305,10 @@ func (a *App) insight(w http.ResponseWriter, r *http.Request) error {
 // pulse is the small question the admin screen asks every few seconds. When the stamp moves,
 // the page loads the rest again.
 func (a *App) pulse(w http.ResponseWriter, r *http.Request) error {
-	v := who(r)
-	return a.sendRow(w, r, `
+	return a.sendRow(w, r, pulseSQL, who(r).Workspace, scope(r))
+}
+
+const pulseSQL = `
 		with people as (
 			select p.id, p.name, p.created_at, p.sample, f.code from lms.people p left join lms.functions f on f.id = p.function_id
 			where p.workspace_id = $1 and p.removed_at is null and ($2 = '' or p.function_id = nullif($2, '')::uuid)
@@ -346,9 +344,7 @@ func (a *App) pulse(w http.ResponseWriter, r *http.Request) error {
 			'stamp', coalesce((select max("at")::text from latest), '') || '/' ||
 				coalesce((select max(created_at)::text from lms.changes where workspace_id = $1), '') || '/' ||
 				coalesce((select count(*) || ':' || count(closed_at) from lms.decisions where workspace_id = $1), ''),
-			'items', (select coalesce(jsonb_agg(to_jsonb(l) order by l."at" desc), '[]') from latest l))`,
-		v.Workspace, scope(r))
-}
+			'items', (select coalesce(jsonb_agg(to_jsonb(l) order by l."at" desc), '[]') from latest l))`
 
 // cell explains one square of the skill map: who is where, how memory holds, what people miss.
 func (a *App) cell(w http.ResponseWriter, r *http.Request) error {
@@ -380,59 +376,65 @@ func (a *App) cell(w http.ResponseWriter, r *http.Request) error {
 		v.Workspace, v.Settings.UnderstandAt, v.Settings.RememberAt, chi.URLParam(r, "skill"), function)
 }
 
-// decide saves a decision with the share as it is today, so the result can be compared later.
+type decisionForm struct {
+	SkillID    string  `json:"skill_id"`
+	FunctionID *string `json:"function_id"`
+	Cause      string  `json:"cause"`
+	Leaf       string  `json:"leaf"`
+	Problem    string  `json:"problem"`
+	Action     string  `json:"action"`
+	Owner      string  `json:"owner"`
+	DueOn      string  `json:"due_on"`
+}
+
 func (a *App) decide(w http.ResponseWriter, r *http.Request) error {
-	var form struct {
-		SkillID    string  `json:"skill_id"`
-		FunctionID *string `json:"function_id"`
-		Cause      string  `json:"cause"`
-		Leaf       string  `json:"leaf"`
-		Problem    string  `json:"problem"`
-		Action     string  `json:"action"`
-		Owner      string  `json:"owner"`
-		DueOn      string  `json:"due_on"`
-	}
+	var form decisionForm
 	if err := read(w, r, &form); err != nil {
 		return err
 	}
-	var err error
-	if form.Problem, err = clean("The problem", form.Problem, 1, 300); err != nil {
-		return err
-	}
-	if form.Action, err = clean("The action", form.Action, 1, 300); err != nil {
-		return err
-	}
-	if form.Owner, err = clean("The owner", form.Owner, 1, 60); err != nil {
-		return err
-	}
-	if !isDay(form.DueOn) {
-		return bad("Pick a date for this decision.")
-	}
-	if !slices.Contains([]string{"understand", "remember", "apply", "proven"}, form.Leaf) {
-		return bad("Pick the leaf this decision should move.")
-	}
 	v := who(r)
-	if v.Role != "admin" && (form.FunctionID == nil || *form.FunctionID != v.Function) {
-		return forbidden
-	}
-	o, err := a.loadOverview(r, "")
+	o, err := a.loadOverview(r.Context(), v, "")
 	if err != nil {
 		return err
 	}
-	before := leafShare(o.Cells, form.SkillID, form.FunctionID, form.Leaf)
-	var id string
-	if err := a.db.QueryRow(r.Context(), `
-		insert into lms.decisions (workspace_id, skill_id, function_id, cause, leaf, problem, action, owner, due_on, share_before)
-		values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id`,
-		v.Workspace, form.SkillID, form.FunctionID, form.Cause, form.Leaf, form.Problem, form.Action, form.Owner, form.DueOn, before).Scan(&id); err != nil {
+	id, before, err := a.saveDecision(r.Context(), v, o, form)
+	if err != nil {
 		return err
 	}
 	return send(w, http.StatusCreated, map[string]any{"id": id, "share_before": before})
 }
 
+// saveDecision keeps the share as it is today, so the result can be compared later.
+func (a *App) saveDecision(ctx context.Context, v viewer, o overview, form decisionForm) (id string, before float64, err error) {
+	if form.Problem, err = clean("The problem", form.Problem, 1, 300); err != nil {
+		return "", 0, err
+	}
+	if form.Action, err = clean("The action", form.Action, 1, 300); err != nil {
+		return "", 0, err
+	}
+	if form.Owner, err = clean("The owner", form.Owner, 1, 60); err != nil {
+		return "", 0, err
+	}
+	if !isDay(form.DueOn) {
+		return "", 0, bad("Pick a date for this decision.")
+	}
+	if !slices.Contains([]string{"understand", "remember", "apply", "proven"}, form.Leaf) {
+		return "", 0, bad("Pick the leaf this decision should move.")
+	}
+	if v.Role != "admin" && (form.FunctionID == nil || *form.FunctionID != v.Function) {
+		return "", 0, forbidden
+	}
+	before = leafShare(o.Cells, form.SkillID, form.FunctionID, form.Leaf)
+	err = a.db.QueryRow(ctx, `
+		insert into lms.decisions (workspace_id, skill_id, function_id, cause, leaf, problem, action, owner, due_on, share_before)
+		values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) returning id`,
+		v.Workspace, form.SkillID, form.FunctionID, form.Cause, form.Leaf, form.Problem, form.Action, form.Owner, form.DueOn, before).Scan(&id)
+	return id, before, err
+}
+
 func (a *App) closeDecision(w http.ResponseWriter, r *http.Request) error {
 	v := who(r)
-	o, err := a.loadOverview(r, scope(r))
+	o, err := a.loadOverview(r.Context(), v, scope(r))
 	if err != nil {
 		return err
 	}

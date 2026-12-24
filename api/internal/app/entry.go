@@ -35,6 +35,7 @@ type viewer struct {
 	ID, Name, Role, Function string
 	Workspace, Kind          string
 	Settings                 Settings
+	Sheet                    bool // a Google Sheet follows this workspace
 }
 
 type viewerKey struct{}
@@ -79,14 +80,15 @@ func (a *App) signedIn(next http.Handler) http.Handler {
 			a.do(func(http.ResponseWriter, *http.Request) error { return err })(w, r)
 			return
 		}
+		if v.Sheet {
+			w.Header().Set("X-Sheet", "1")
+		}
 		next.ServeHTTP(w, r.WithContext(context.WithValue(r.Context(), viewerKey{}, v)))
 	})
 }
 
 func (a *App) viewer(ctx context.Context, session string) (viewer, error) {
-	var v viewer
-	var settings string
-	err := a.db.QueryRow(ctx, `
+	return scanViewer(a.db.QueryRow(ctx, `
 		with s as (
 			select p.id, p.name, p.role, p.function_id, p.seen_at, w.id workspace_id, w.kind, w.settings
 			from lms.sessions s
@@ -97,12 +99,16 @@ func (a *App) viewer(ctx context.Context, session string) (viewer, error) {
 			update lms.people p set seen_at = now() from s
 			where p.id = s.id and (s.seen_at is null or s.seen_at < now() - interval '5 minutes')
 		)
-		select id, name, role, coalesce(function_id::text, ''), workspace_id, kind, settings from s`,
-		hash(session)).Scan(&v.ID, &v.Name, &v.Role, &v.Function, &v.Workspace, &v.Kind, &settings)
-	if err != nil {
+		select id, name, role, coalesce(function_id::text, ''), workspace_id, kind, settings,
+			exists (select 1 from lms.sheets x where x.workspace_id = s.workspace_id and x.linked_at is not null) from s`, hash(session)))
+}
+
+func scanViewer(row pgx.Row) (viewer, error) {
+	v := viewer{Settings: defaults()}
+	var settings string
+	if err := row.Scan(&v.ID, &v.Name, &v.Role, &v.Function, &v.Workspace, &v.Kind, &settings, &v.Sheet); err != nil {
 		return v, err
 	}
-	v.Settings = defaults()
 	return v, json.Unmarshal([]byte(settings), &v.Settings)
 }
 
@@ -224,10 +230,13 @@ func (a *App) join(w http.ResponseWriter, r *http.Request) error {
 	return pgx.BeginFunc(ctx, a.db, func(tx pgx.Tx) error {
 		var workspace, kind, person string
 		var people int
+		var sheet bool
 		if err := tx.QueryRow(ctx, `
-			select id, kind, (select count(*) from lms.people p where p.workspace_id = w.id) from lms.workspaces w
+			select id, kind, (select count(*) from lms.people p where p.workspace_id = w.id),
+				exists (select from lms.sheets s where s.workspace_id = w.id and s.linked_at is not null)
+			from lms.workspaces w
 			where join_code = $1 and kind <> 'template' and (expires_at is null or expires_at > now())`,
-			strings.ToUpper(chi.URLParam(r, "code"))).Scan(&workspace, &kind, &people); err != nil {
+			strings.ToUpper(chi.URLParam(r, "code"))).Scan(&workspace, &kind, &people, &sheet); err != nil {
 			return err
 		}
 		if (kind == "live" && people >= teamLive) || (kind == "sample" && people >= teamSample) {
@@ -245,6 +254,9 @@ func (a *App) join(w http.ResponseWriter, r *http.Request) error {
 		}
 		if err := a.startSession(ctx, tx, w, r, workspace, person, length); err != nil {
 			return err
+		}
+		if sheet {
+			w.Header().Set("X-Sheet", "1")
 		}
 		return send(w, http.StatusCreated, map[string]string{"workspace_id": workspace})
 	})

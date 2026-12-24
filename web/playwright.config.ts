@@ -12,7 +12,7 @@ export default defineConfig({
   webServer: {
     command: "rm -rf ../.local/e2e-db && go build -o ../.local/e2e ./cmd/dev && exec ../.local/e2e",
     cwd: "../api",
-    env: { PORT: "8092", DEV_DB: "../.local/e2e-db", WEB_DIR: "../web/dist" },
+    env: { PORT: "8092", DEV_DB: "../.local/e2e-db", WEB_DIR: "../web/dist", SCRIPT_HOST: "http://127.0.0.1:8093" },
     url: `${url}/api/health`,
     timeout: 120_000,
     gracefulShutdown: { signal: "SIGTERM", timeout: 10_000 },

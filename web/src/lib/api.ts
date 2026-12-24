@@ -1,5 +1,7 @@
 import { QueryClient, queryOptions } from "@tanstack/react-query"
 
+import { pushSheet } from "@/lib/push-sheet"
+
 export class ApiError extends Error {
   readonly status: number
   readonly body: { error?: string; rows?: RowProblem[] }
@@ -25,6 +27,7 @@ export async function save<T = unknown>(path: string, method: string, body?: unk
   }
   const data = await res.json().catch(() => ({}))
   if (!res.ok) throw new ApiError(res.status, data)
+  if (method !== "GET" && res.headers.has("X-Sheet")) pushSheet()
   return { data: data as T, change: res.headers.get("X-Change") }
 }
 
@@ -453,6 +456,8 @@ export type Change = {
   undone_at: string | null
 }
 
+export type SheetLink = { linked: boolean; title: string; sheet_url: string; error: string; sent_at: string }
+
 export type RowProblem = { sheet: "questions" | "cards"; row: number; message: string }
 
 export const meQuery = queryOptions({ queryKey: ["me"], queryFn: () => api<Me>("/me"), staleTime: 60_000 })
@@ -487,6 +492,12 @@ export const pulseQuery = (fn: string) =>
     refetchInterval: 4000,
     staleTime: 0,
   })
+
+export const sheetQuery = queryOptions({
+  queryKey: ["admin", "sheet"],
+  queryFn: () => api<SheetLink>("/admin/sheet"),
+  refetchInterval: (query) => query.state.data?.linked && 5000,
+})
 
 /** Refreshes both sides after a change, because a member page can be open in the same browser. */
 export function refresh() {

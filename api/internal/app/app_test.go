@@ -45,7 +45,9 @@ func TestMain(m *testing.M) {
 			fmt.Println(err)
 			return 1
 		}
-		server = httptest.NewServer(New(db, Options{OwnerCode: "right-code"}).Handler())
+		scriptHost = httptest.NewServer(http.HandlerFunc(serveScripts))
+		defer scriptHost.Close()
+		server = httptest.NewServer(New(db, Options{OwnerCode: "right-code", Scripts: scriptHost.URL}).Handler())
 		defer server.Close()
 		return m.Run()
 	}())
@@ -72,6 +74,9 @@ func (c *client) raw(method, path, kind string, body io.Reader) *http.Response {
 	req, _ := http.NewRequest(method, server.URL+path, body)
 	req.Header.Set("Content-Type", kind)
 	req.Header.Set("X-Real-Ip", c.ip)
+	if method != "GET" {
+		req.Header.Set("Origin", server.URL)
+	}
 	res, err := c.http.Do(req)
 	if err != nil {
 		c.t.Fatal(err)

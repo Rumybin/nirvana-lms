@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"crypto/subtle"
 	"net/http"
 	"strings"
@@ -12,8 +13,11 @@ import (
 
 func (a *App) people(w http.ResponseWriter, r *http.Request) error {
 	v := who(r)
-	return a.sendRow(w, r, `
-		with `+leavesSQL+`, sums as (
+	return a.sendRow(w, r, peopleSQL, v.Workspace, v.Settings.UnderstandAt, v.Settings.RememberAt, scope(r))
+}
+
+const peopleSQL = `
+		with ` + leavesSQL + `, sums as (
 			select person_id, count(*) skills, count(*) filter (where understand) understand, count(*) filter (where remember) remember,
 				count(*) filter (where apply) apply, count(*) filter (where proven) proven, sum(waiting) waiting
 			from leaves group by 1
@@ -25,12 +29,13 @@ func (a *App) people(w http.ResponseWriter, r *http.Request) error {
 			'skills', coalesce(s.skills, 0), 'understand', coalesce(s.understand, 0), 'remember', coalesce(s.remember, 0),
 			'apply', coalesce(s.apply, 0), 'proven', coalesce(s.proven, 0), 'waiting', coalesce(s.waiting, 0)) order by p.sample, f.position nulls last, p.role = 'member', p.name), '[]')
 		from lms.people p left join sums s on s.person_id = p.id left join lms.functions f on f.id = p.function_id
-		where p.workspace_id = $1 and p.removed_at is null and ($4 = '' or p.function_id = nullif($4, '')::uuid)`,
-		v.Workspace, v.Settings.UnderstandAt, v.Settings.RememberAt, scope(r))
-}
+		where p.workspace_id = $1 and p.removed_at is null and ($4 = '' or p.function_id = nullif($4, '')::uuid)`
 
 func (a *App) checks(w http.ResponseWriter, r *http.Request) error {
-	return a.sendRow(w, r, `
+	return a.sendRow(w, r, checksSQL, who(r).Workspace, scope(r))
+}
+
+const checksSQL = `
 		select coalesce(jsonb_agg(jsonb_build_object('id', k.id, 'person_id', p.id, 'person', p.name, 'function_id', p.function_id, 'task', t.title, 'prompt', t.prompt, 'proof', t.proof,
 			'skill', s.name, 'skill_id', s.id, 'note', k.note, 'link', k.link, 'status', k.status, 'reply', k.reply, 'sent_at', k.sent_at, 'checked_at', k.checked_at, 'checked_by', c.name)
 			order by k.status <> 'sent', case when k.status = 'sent' then k.sent_at end, k.checked_at desc), '[]')
@@ -39,8 +44,7 @@ func (a *App) checks(w http.ResponseWriter, r *http.Request) error {
 			union all (select * from lms.checks where workspace_id = $1 and status <> 'sent' order by checked_at desc limit 60)
 		) k join lms.people p on p.id = k.person_id and p.removed_at is null
 		join lms.tasks t on t.id = k.task_id left join lms.skills s on s.id = t.skill_id left join lms.people c on c.id = k.checked_by
-		where $2 = '' or p.function_id = nullif($2, '')::uuid`, who(r).Workspace, scope(r))
-}
+		where $2 = '' or p.function_id = nullif($2, '')::uuid`
 
 func (a *App) answerCheck(w http.ResponseWriter, r *http.Request) error {
 	var form struct {
@@ -50,41 +54,50 @@ func (a *App) answerCheck(w http.ResponseWriter, r *http.Request) error {
 	if err := read(w, r, &form); err != nil {
 		return err
 	}
-	reply, err := clean("The reply", form.Reply, 0, 400)
+	status, err := a.checkProof(r.Context(), who(r), chi.URLParam(r, "id"), form.Confirm, form.Reply)
 	if err != nil {
 		return err
-	}
-	if !form.Confirm && reply == "" {
-		return bad("Say what is still missing, so the member knows what to do.")
-	}
-	status := "returned"
-	if form.Confirm {
-		status = "confirmed"
-	}
-	v := who(r)
-	// Nobody confirms their own work, except someone trying the sample alone.
-	done, err := a.db.Exec(r.Context(), `
-		update lms.checks k set status = $4, reply = $5, checked_by = $3, checked_at = now()
-		from lms.people p
-		where k.workspace_id = $1 and k.id = $2 and k.status = 'sent' and p.id = k.person_id
-			and ($6 = 'admin' or p.function_id = nullif($7, '')::uuid) and (p.id <> $3 or $8 = 'sample')`,
-		v.Workspace, chi.URLParam(r, "id"), v.ID, status, reply, v.Role, v.Function, v.Kind)
-	if err != nil {
-		return err
-	}
-	if done.RowsAffected() == 0 {
-		return problem{http.StatusConflict, "This task was already checked, or someone else has to check it."}
 	}
 	return send(w, http.StatusOK, map[string]string{"status": status})
 }
 
+func (a *App) checkProof(ctx context.Context, v viewer, id string, confirm bool, reply string) (string, error) {
+	reply, err := clean("The reply", reply, 0, 400)
+	if err != nil {
+		return "", err
+	}
+	if !confirm && reply == "" {
+		return "", bad("Say what is still missing, so the member knows what to do.")
+	}
+	status := "returned"
+	if confirm {
+		status = "confirmed"
+	}
+	// Nobody confirms their own work, except someone trying the sample alone.
+	done, err := a.db.Exec(ctx, `
+		update lms.checks k set status = $4, reply = $5, checked_by = $3, checked_at = now()
+		from lms.people p
+		where k.workspace_id = $1 and k.id = $2 and k.status = 'sent' and p.id = k.person_id
+			and ($6 = 'admin' or p.function_id = nullif($7, '')::uuid) and (p.id <> $3 or $8 = 'sample')`,
+		v.Workspace, id, v.ID, status, reply, v.Role, v.Function, v.Kind)
+	if err != nil {
+		return "", err
+	}
+	if done.RowsAffected() == 0 {
+		return "", problem{http.StatusConflict, "This task was already checked, or someone else has to check it."}
+	}
+	return status, nil
+}
+
 func (a *App) voices(w http.ResponseWriter, r *http.Request) error {
-	return a.sendRow(w, r, `
+	return a.sendRow(w, r, voicesSQL, who(r).Workspace, scope(r))
+}
+
+const voicesSQL = `
 		select coalesce(jsonb_agg(jsonb_build_object('id', o.id, 'lesson_id', l.id, 'lesson', l.title, 'seconds', l.seconds, 'kind', o.kind, 'body', o.body,
 			'second', o.second, 'function_id', o.function_id, 'reply', o.reply, 'created_at', o.created_at, 'answered_at', o.answered_at) order by o.created_at desc), '[]')
 		from lms.voices o join lms.lessons l on l.id = o.lesson_id
-		where o.workspace_id = $1 and ($2 = '' or o.function_id = nullif($2, '')::uuid)`, who(r).Workspace, scope(r))
-}
+		where o.workspace_id = $1 and ($2 = '' or o.function_id = nullif($2, '')::uuid)`
 
 func (a *App) answerVoice(w http.ResponseWriter, r *http.Request) error {
 	var form struct {
@@ -93,64 +106,72 @@ func (a *App) answerVoice(w http.ResponseWriter, r *http.Request) error {
 	if err := read(w, r, &form); err != nil {
 		return err
 	}
-	reply, err := clean("The reply", form.Reply, 1, 400)
+	if err := a.answerNote(r.Context(), who(r), chi.URLParam(r, "id"), form.Reply); err != nil {
+		return err
+	}
+	return send(w, http.StatusOK, map[string]bool{"answered": true})
+}
+
+func (a *App) answerNote(ctx context.Context, v viewer, id, reply string) error {
+	reply, err := clean("The reply", reply, 1, 400)
 	if err != nil {
 		return err
 	}
-	v := who(r)
-	done, err := a.db.Exec(r.Context(), `update lms.voices set reply = $3, answered_at = now()
+	done, err := a.db.Exec(ctx, `update lms.voices set reply = $3, answered_at = now()
 		where workspace_id = $1 and id = $2 and ($4 = 'admin' or function_id = nullif($5, '')::uuid)`,
-		v.Workspace, chi.URLParam(r, "id"), reply, v.Role, v.Function)
+		v.Workspace, id, reply, v.Role, v.Function)
 	if err != nil {
 		return err
 	}
 	if done.RowsAffected() == 0 {
 		return missing
 	}
-	return send(w, http.StatusOK, map[string]bool{"answered": true})
+	return nil
 }
 
 func (a *App) results(w http.ResponseWriter, r *http.Request) error {
-	return a.sendRow(w, r, `
-		select jsonb_build_object('month', coalesce((select max(month) from lms.results where workspace_id = $1), date_trunc('month', `+todaySQL+`)::date),
-			'rows', (select coalesce(jsonb_agg(jsonb_build_object('function_id', function_id, 'stage_id', stage_id, 'plan', plan, 'actual', actual)), '[]')
-				from lms.results where workspace_id = $1 and month = (select max(month) from lms.results where workspace_id = $1)))`, who(r).Workspace)
+	return a.sendRow(w, r, resultsSQL, who(r).Workspace)
 }
+
+const resultsSQL = `
+		select jsonb_build_object('month', coalesce((select max(month) from lms.results where workspace_id = $1), date_trunc('month', ` + todaySQL + `)::date),
+			'rows', (select coalesce(jsonb_agg(jsonb_build_object('function_id', function_id, 'stage_id', stage_id, 'plan', plan, 'actual', actual)), '[]')
+				from lms.results where workspace_id = $1 and month = (select max(month) from lms.results where workspace_id = $1)))`
 
 func (a *App) saveResults(w http.ResponseWriter, r *http.Request) error {
 	var form struct {
-		Month string `json:"month"`
-		Rows  []struct {
-			FunctionID string `json:"function_id"`
-			StageID    string `json:"stage_id"`
-			Plan       int    `json:"plan"`
-			Actual     int    `json:"actual"`
-		} `json:"rows"`
+		Month string        `json:"month"`
+		Rows  []resultFacts `json:"rows"`
 	}
 	if err := read(w, r, &form); err != nil {
 		return err
 	}
-	month, err := time.Parse(time.DateOnly, form.Month)
-	if err != nil || len(form.Rows) > 500 {
+	if err := a.storeResults(r.Context(), who(r), form.Month, form.Rows); err != nil {
+		return err
+	}
+	return send(w, http.StatusOK, map[string]int{"saved": len(form.Rows)})
+}
+
+func (a *App) storeResults(ctx context.Context, v viewer, day string, rows []resultFacts) error {
+	month, err := time.Parse(time.DateOnly, day)
+	if err != nil || len(rows) > 500 {
 		return bad("Pick a month for these numbers.")
 	}
 	first := time.Date(month.Year(), month.Month(), 1, 0, 0, 0, 0, time.UTC).Format(time.DateOnly)
-	functions, stages := make([]string, len(form.Rows)), make([]string, len(form.Rows))
-	plans, actuals := make([]int32, len(form.Rows)), make([]int32, len(form.Rows))
-	for i, row := range form.Rows {
+	functions, stages := make([]string, len(rows)), make([]string, len(rows))
+	plans, actuals := make([]int32, len(rows)), make([]int32, len(rows))
+	for i, row := range rows {
 		if row.Plan < 0 || row.Actual < 0 || row.Plan > 1e6 || row.Actual > 1e6 {
 			return bad("The numbers have to be zero or more.")
 		}
 		functions[i], stages[i], plans[i], actuals[i] = row.FunctionID, row.StageID, int32(row.Plan), int32(row.Actual)
 	}
-	if _, err := a.db.Exec(r.Context(), `
+	_, err = a.db.Exec(ctx, `
 		insert into lms.results (workspace_id, function_id, stage_id, month, plan, actual)
 		select $1, x.f, x.s, $2, x.p, x.a from unnest($3::uuid[], $4::uuid[], $5::int[], $6::int[]) x(f, s, p, a)
 		on conflict (workspace_id, function_id, stage_id, month) do update set plan = excluded.plan, actual = excluded.actual`,
-		who(r).Workspace, first, functions, stages, plans, actuals); err != nil {
-		return err
-	}
-	return send(w, http.StatusOK, map[string]int{"saved": len(form.Rows)})
+		v.Workspace, first, functions, stages, plans, actuals)
+	return err
 }
 
 func (a *App) newCode(w http.ResponseWriter, r *http.Request) error {

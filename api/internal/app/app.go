@@ -2,6 +2,7 @@
 package app
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -25,6 +26,7 @@ type App struct {
 	db      *pgxpool.Pool
 	options Options
 	limits  limiter
+	scripts *http.Client
 }
 
 type Options struct {
@@ -32,10 +34,13 @@ type Options struct {
 	OwnerCode string
 	// WebDir serves the built site from the same process. Empty when another host serves it.
 	WebDir string
+	// Scripts is where the script of a linked sheet runs. Empty means Google. Tests bring their own.
+	Scripts string
 }
 
 func New(db *pgxpool.Pool, options Options) *App {
-	return &App{db: db, options: options}
+	options.Scripts = cmp.Or(options.Scripts, googleScripts)
+	return &App{db: db, options: options, scripts: scriptClient()}
 }
 
 // Days follow Surabaya, not the server.
@@ -56,6 +61,7 @@ func (a *App) Handler() http.Handler {
 		r.Post("/join/{code}", a.do(a.join))
 		r.Post("/enter", a.do(a.enter))
 		r.Get("/feed/{code}/{name}.csv", a.do(a.feed))
+		r.Post("/sheet", a.do(a.sheetSays))
 
 		r.Group(func(r chi.Router) {
 			r.Use(a.signedIn)
@@ -72,6 +78,7 @@ func (a *App) Handler() http.Handler {
 			r.Post("/reviews", a.do(a.review))
 			r.Post("/tasks/{id}/check", a.do(a.sendProof))
 			r.Get("/files/{id}", a.do(a.file))
+			r.Post("/sheet/push", a.do(a.pushSheet))
 		})
 
 		r.Route("/admin", func(r chi.Router) {
@@ -109,6 +116,10 @@ func (a *App) Handler() http.Handler {
 				r.Get("/export/{name}.csv", a.do(a.export))
 				r.Get("/backup.json", a.do(a.backup))
 				r.Post("/keep", a.do(a.keep))
+				r.Get("/sheet", a.do(a.sheet))
+				r.Post("/sheet", a.do(a.connectSheet))
+				r.Delete("/sheet", a.do(a.disconnectSheet))
+				r.Post("/sheet/resend", a.do(a.resendSheet))
 			})
 		})
 	})
@@ -206,6 +217,15 @@ func (a *App) sendRow(w http.ResponseWriter, r *http.Request, query string, args
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	_, err := io.WriteString(w, body)
 	return err
+}
+
+// load reads the single JSON value a query returns into a Go value.
+func (a *App) load(ctx context.Context, into any, query string, args ...any) error {
+	var body string
+	if err := a.db.QueryRow(ctx, query, args...).Scan(&body); err != nil {
+		return err
+	}
+	return json.Unmarshal([]byte(body), into)
 }
 
 func read(w http.ResponseWriter, r *http.Request, into any) error {

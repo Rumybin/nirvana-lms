@@ -34,6 +34,7 @@ When a function has all four leaves and its result is still behind plan, the sit
 | | Courses | Lessons, questions, cards and tasks. Import from Excel, CSV or Google Sheets |
 | | People | Roles, and a way back in for a lost phone |
 | | Calendar | Events that bring cards back |
+| | Sheet | A live link with a Google Sheet, in both directions. Admins only |
 | | Settings | Look, rules, teams, files, history with undo, and the join code |
 
 Visitors open their own copy of the sample, so a public link stays safe to play with. A copy is deleted after three days.
@@ -57,6 +58,15 @@ cd web && npm test && npm run lint && npm run e2e
 ```
 
 The browser tests need `npx playwright install chromium` once.
+
+## The Google Sheet
+
+An admin can link one Google Sheet. New numbers arrive there a few seconds after someone learns something, and nobody on the site waits for it. In the sheet an admin can confirm proof, answer notes, type results and assign the decision of the week. The site takes that over at once.
+
+- `web/src/admin/sheet-script.gs` is the script inside the sheet. The **Sheet** page copies it and shows how to deploy it. It can only reach the sheet it lives in.
+- `sheet/build.py` makes the ready-made dashboard with sample numbers: `pip install xlsxwriter`, then `python build.py sample.json nirvana-sheet.xlsx`. Upload the file to Google Drive and save it as a Google Sheet.
+- Only what changed is sent. Both sides share a random key, and only one sender works at a time.
+- Everyone who can edit the sheet can confirm proof, so share it with others as Viewer.
 
 ## How it is built
 

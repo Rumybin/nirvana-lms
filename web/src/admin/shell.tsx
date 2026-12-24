@@ -5,7 +5,7 @@ import { Link, Navigate, Outlet, ScrollRestoration, useLocation, useNavigate } f
 
 import { useScope } from "@/admin/parts"
 import { Tools } from "@/admin/top-bar"
-import { CalendarIcon, CoursesIcon, HomeIcon, InboxIcon, MoreIcon, PeopleIcon, SettingsIcon, SkillsIcon } from "@/components/art"
+import { CalendarIcon, CoursesIcon, HomeIcon, InboxIcon, MoreIcon, PeopleIcon, SettingsIcon, SheetIcon, SkillsIcon } from "@/components/art"
 import { BottomBar, BottomFace, bottomItem, PhoneBar, Rail, type Place } from "@/components/frame"
 import { QRCode } from "@/components/phone-link"
 import { Loading } from "@/components/states"
@@ -32,7 +32,12 @@ function usePlaces(): Place[] {
     { to: "/admin/courses", label: "Courses", icon: CoursesIcon, also: "/admin/lessons/" },
     { to: scoped("/admin/people"), label: "People", icon: PeopleIcon },
     { to: "/admin/calendar", label: "Calendar", icon: CalendarIcon },
-    ...(person.role === "admin" ? [{ to: "/admin/settings", label: "Settings", icon: SettingsIcon }] : []),
+    ...(person.role === "admin"
+      ? [
+          { to: "/admin/sheet", label: "Sheet", icon: SheetIcon },
+          { to: "/admin/settings", label: "Settings", icon: SettingsIcon },
+        ]
+      : []),
   ]
 }
 

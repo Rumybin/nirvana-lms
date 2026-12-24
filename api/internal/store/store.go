@@ -19,6 +19,9 @@ import (
 //go:embed schema.sql
 var schema string
 
+//go:embed added.sql
+var added string
+
 // Open connects with one round trip per query and no prepared statements, which is what
 // Supabase's transaction pooler (port 6543) needs.
 func Open(ctx context.Context, url string) (*pgxpool.Pool, error) {
@@ -57,15 +60,17 @@ func migrate(ctx context.Context, pool *pgxpool.Pool) error {
 		if err := Lock(ctx, tx); err != nil {
 			return err
 		}
-		var ready bool
-		if err := tx.QueryRow(ctx, `select to_regclass('lms.meta') is not null`).Scan(&ready); err != nil {
-			return err
-		}
-		if ready {
-			return nil
-		}
-		if _, err := tx.Exec(ctx, schema, pgx.QueryExecModeSimpleProtocol); err != nil {
-			return fmt.Errorf("create schema: %w", err)
+		for _, step := range []struct{ table, query string }{{"lms.meta", schema}, {"lms.sheets", added}} {
+			var ready bool
+			if err := tx.QueryRow(ctx, `select to_regclass($1) is not null`, step.table).Scan(&ready); err != nil {
+				return err
+			}
+			if ready {
+				continue
+			}
+			if _, err := tx.Exec(ctx, step.query, pgx.QueryExecModeSimpleProtocol); err != nil {
+				return fmt.Errorf("create %s: %w", step.table, err)
+			}
 		}
 		return nil
 	})

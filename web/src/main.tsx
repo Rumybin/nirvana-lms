@@ -51,6 +51,7 @@ const router = createBrowserRouter([
           { path: "lessons/:id", lazy: admin("LessonEditor") },
           { path: "people", lazy: admin("People") },
           { path: "calendar", lazy: admin("Calendar") },
+          { path: "sheet", lazy: admin("Sheet") },
           { path: "settings", lazy: admin("Settings") },
         ],
       },

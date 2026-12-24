@@ -21,7 +21,7 @@ const groups = [
   {
     name: "managing",
     size: {},
-    paths: ["/admin/people", ...["look", "rules", "teams", "files", "history", "access"].map((tab) => `/admin/settings?tab=${tab}`)],
+    paths: ["/admin/people", "/admin/sheet", ...["look", "rules", "teams", "files", "history", "access"].map((tab) => `/admin/settings?tab=${tab}`)],
   },
 ]
 

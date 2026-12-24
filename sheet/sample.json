@@ -1,0 +1,2814 @@
+{
+ "parts": {
+  "_decisions": [
+   [
+    "Made",
+    "For",
+    "Skill",
+    "What we do",
+    "Owner",
+    "Until",
+    "Leaf",
+    "Before",
+    "Now",
+    "State"
+   ],
+   [
+    46364,
+    "ER",
+    "Find the narrowest step",
+    "Use the first 10 minutes of the weekly meeting for the field task.",
+    "ER lead",
+    46374,
+    "Use",
+    0.17,
+    0.17,
+    "Closed"
+   ],
+   [
+    46362,
+    "BD",
+    "Explain the exchange route",
+    "Send the lesson with one date to finish it.",
+    "BD lead",
+    46371,
+    "Understand",
+    0.17,
+    0.67,
+    "Closed"
+   ],
+   [
+    46359,
+    "TIM",
+    "Choose KPIs that measure output",
+    "Bring its 9 cards back before the PDP review.",
+    "TIM lead",
+    46368,
+    "Remember",
+    0.33,
+    1,
+    "Closed"
+   ]
+  ],
+  "_info": [
+   [
+    "What",
+    "Value",
+    "Share"
+   ],
+   [
+    "site",
+    "Nirvana Learning",
+    ""
+   ],
+   [
+    "link",
+    "https://nirvana-lms.vercel.app",
+    ""
+   ],
+   [
+    "label",
+    "Sample: invented people",
+    ""
+   ],
+   [
+    "people",
+    55,
+    ""
+   ],
+   [
+    "active",
+    54,
+    ""
+   ],
+   [
+    "proof",
+    44,
+    ""
+   ],
+   [
+    "notes",
+    6,
+    ""
+   ],
+   [
+    "month",
+    46357,
+    ""
+   ],
+   [
+    "leaf 1",
+    "Understand",
+    0.759
+   ],
+   [
+    "leaf 2",
+    "Remember",
+    0.596
+   ],
+   [
+    "leaf 3",
+    "Use",
+    0.396
+   ],
+   [
+    "leaf 4",
+    "Proven",
+    0.286
+   ],
+   [
+    "event",
+    "Monthly PDP review",
+    ""
+   ],
+   [
+    "event for",
+    "Everyone",
+    ""
+   ],
+   [
+    "event starts",
+    46388,
+    ""
+   ],
+   [
+    "event ends",
+    46389,
+    ""
+   ],
+   [
+    "event 1",
+    0.848,
+    ""
+   ],
+   [
+    "event 2",
+    0.685,
+    ""
+   ],
+   [
+    "decision",
+    "/5a8f4dab-df91-5087-308e-b4b8379a9c53/lesson",
+    ""
+   ],
+   [
+    "decision title",
+    "The lesson for “Know when an exchange is approved” is not clear",
+    ""
+   ],
+   [
+    "decision why",
+    "28 of 43 people in 7 functions did not get it at the first try. 23 people were sure and wrong.",
+    ""
+   ],
+   [
+    "decision action",
+    "Fix the lesson first. Start with “The host said yes this morning. Nothing is signed. Which step is this?”",
+    ""
+   ],
+   [
+    "decision for",
+    "Everyone",
+    ""
+   ],
+   [
+    "decision cause",
+    "Lesson not clear",
+    ""
+   ],
+   [
+    "decision skill",
+    "Know when an exchange is approved",
+    ""
+   ],
+   [
+    "decision owner",
+    "Content owner",
+    ""
+   ],
+   [
+    "decision until",
+    46387,
+    ""
+   ]
+  ],
+  "_lists": [
+   [
+    "Function",
+    "Skill",
+    "Show",
+    "Step",
+    "Who"
+   ],
+   [
+    "oGV",
+    "Choose KPIs that measure output",
+    "What holds it back",
+    "Sign up",
+    "Everyone"
+   ],
+   [
+    "iGV",
+    "Write an action step with a minimum output",
+    "Understand",
+    "Applied",
+    "oGV"
+   ],
+   [
+    "oGTa/e",
+    "Close the PDP loop with your team leader",
+    "Remember",
+    "Accepted",
+    "iGV"
+   ],
+   [
+    "BM/OPS",
+    "Open a conversation with a student",
+    "Use",
+    "Approved",
+    "oGTa/e"
+   ],
+   [
+    "EwA",
+    "End with one next step",
+    "Proven",
+    "Realized",
+    "BM/OPS"
+   ],
+   [
+    "ER",
+    "Explain the exchange route",
+    "",
+    "Finished",
+    "EwA"
+   ],
+   [
+    "BD",
+    "Know when an exchange is approved",
+    "",
+    "Completed",
+    "ER"
+   ],
+   [
+    "FGL",
+    "Find the narrowest step",
+    "",
+    "",
+    "BD"
+   ],
+   [
+    "TIM",
+    "Turn a number into one decision",
+    "",
+    "",
+    "FGL"
+   ],
+   [
+    "",
+    "",
+    "",
+    "",
+    "TIM"
+   ]
+  ],
+  "_live": [
+   [
+    "When",
+    "Who",
+    "What happened"
+   ],
+   [
+    46380.37355,
+    "ER",
+    "Ilham was confirmed"
+   ],
+   [
+    46380.37355,
+    "BD",
+    "Satria was confirmed"
+   ],
+   [
+    46380.37286,
+    "TIM",
+    "Panji was confirmed"
+   ],
+   [
+    46379.9288,
+    "EwA",
+    "Fikri was confirmed"
+   ],
+   [
+    46379.9288,
+    "iGV",
+    "Galih was confirmed"
+   ],
+   [
+    46379.9288,
+    "oGV",
+    "Farrel was confirmed"
+   ],
+   [
+    46379.9288,
+    "BD",
+    "Practiced 2 cards"
+   ],
+   [
+    46379.9288,
+    "ER",
+    "Practiced 2 cards"
+   ],
+   [
+    46379.91733,
+    "oGV",
+    "Keisha sent proof"
+   ],
+   [
+    46379.91733,
+    "iGV",
+    "Meisya sent proof"
+   ],
+   [
+    46379.91733,
+    "oGTa/e",
+    "Alisha sent proof"
+   ],
+   [
+    46379.91733,
+    "BM/OPS",
+    "Kirana sent proof"
+   ],
+   [
+    46379.91733,
+    "ER",
+    "Cantika sent proof"
+   ],
+   [
+    46379.91733,
+    "BD",
+    "Jihan sent proof"
+   ],
+   [
+    46379.8635,
+    "iGV",
+    "Practiced one card"
+   ],
+   [
+    46379.8635,
+    "EwA",
+    "Practiced one card"
+   ]
+  ],
+  "_people": [
+   [
+    "Name",
+    "Function",
+    "Role",
+    "Last here",
+    "Lessons",
+    "Skills",
+    "Understand",
+    "Remember",
+    "Use",
+    "Proven",
+    "Proof waiting"
+   ],
+   [
+    "You",
+    "oGV",
+    "Admin",
+    46380.37981,
+    1,
+    9,
+    1,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    "Dimas",
+    "oGV",
+    "Lead",
+    46378.81036,
+    8,
+    9,
+    7,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Farrel",
+    "oGV",
+    "Member",
+    46378.91733,
+    8,
+    9,
+    8,
+    6,
+    4,
+    3,
+    1
+   ],
+   [
+    "Keisha",
+    "oGV",
+    "Member",
+    46378.9288,
+    8,
+    9,
+    7,
+    6,
+    4,
+    2,
+    2
+   ],
+   [
+    "Nadia",
+    "oGV",
+    "Member",
+    46379.8635,
+    8,
+    9,
+    7,
+    5,
+    4,
+    3,
+    1
+   ],
+   [
+    "Salma",
+    "oGV",
+    "Member",
+    46377.82743,
+    8,
+    9,
+    7,
+    4,
+    3,
+    3,
+    0
+   ],
+   [
+    "Yoga",
+    "oGV",
+    "Member",
+    46379.77429,
+    8,
+    9,
+    7,
+    5,
+    3,
+    2,
+    1
+   ],
+   [
+    "Raka",
+    "iGV",
+    "Lead",
+    46378.81036,
+    6,
+    7,
+    5,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Bayu",
+    "iGV",
+    "Member",
+    46379.77429,
+    6,
+    7,
+    6,
+    5,
+    2,
+    1,
+    1
+   ],
+   [
+    "Galih",
+    "iGV",
+    "Member",
+    46378.91733,
+    6,
+    7,
+    7,
+    7,
+    5,
+    4,
+    1
+   ],
+   [
+    "Intan",
+    "iGV",
+    "Member",
+    46379.8635,
+    6,
+    7,
+    5,
+    5,
+    5,
+    4,
+    1
+   ],
+   [
+    "Laras",
+    "iGV",
+    "Member",
+    46376.77464,
+    6,
+    7,
+    6,
+    4,
+    1,
+    1,
+    0
+   ],
+   [
+    "Meisya",
+    "iGV",
+    "Member",
+    46378.9288,
+    6,
+    7,
+    7,
+    6,
+    4,
+    2,
+    2
+   ],
+   [
+    "Hafiz",
+    "oGTa/e",
+    "Lead",
+    46377.81036,
+    6,
+    7,
+    5,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Alisha",
+    "oGTa/e",
+    "Member",
+    46378.9288,
+    6,
+    7,
+    5,
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "Citra",
+    "oGTa/e",
+    "Member",
+    46378.8635,
+    6,
+    7,
+    4,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Rendy",
+    "oGTa/e",
+    "Member",
+    46376.91733,
+    6,
+    7,
+    5,
+    4,
+    4,
+    3,
+    1
+   ],
+   [
+    "Tegar",
+    "oGTa/e",
+    "Member",
+    46376.77429,
+    6,
+    7,
+    5,
+    4,
+    1,
+    0,
+    1
+   ],
+   [
+    "Winda",
+    "oGTa/e",
+    "Member",
+    46378.82743,
+    6,
+    7,
+    5,
+    4,
+    1,
+    1,
+    0
+   ],
+   [
+    "Naufal",
+    "BM/OPS",
+    "Lead",
+    46377.81036,
+    6,
+    7,
+    6,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Arga",
+    "BM/OPS",
+    "Member",
+    46376.91733,
+    6,
+    7,
+    6,
+    6,
+    2,
+    2,
+    0
+   ],
+   [
+    "Evan",
+    "BM/OPS",
+    "Member",
+    46376.77429,
+    6,
+    7,
+    5,
+    5,
+    1,
+    0,
+    1
+   ],
+   [
+    "Kirana",
+    "BM/OPS",
+    "Member",
+    46378.9288,
+    6,
+    7,
+    6,
+    5,
+    2,
+    1,
+    1
+   ],
+   [
+    "Putri",
+    "BM/OPS",
+    "Member",
+    46378.82743,
+    6,
+    7,
+    6,
+    4,
+    1,
+    1,
+    0
+   ],
+   [
+    "Shafa",
+    "BM/OPS",
+    "Member",
+    46378.8635,
+    6,
+    7,
+    5,
+    4,
+    3,
+    2,
+    1
+   ],
+   [
+    "Rangga",
+    "EwA",
+    "Lead",
+    46378.81036,
+    6,
+    7,
+    5,
+    3,
+    3,
+    2,
+    1
+   ],
+   [
+    "Amel",
+    "EwA",
+    "Member",
+    46378.9288,
+    6,
+    7,
+    6,
+    6,
+    5,
+    1,
+    4
+   ],
+   [
+    "Bimo",
+    "EwA",
+    "Member",
+    46379.77429,
+    6,
+    7,
+    6,
+    5,
+    1,
+    0,
+    1
+   ],
+   [
+    "Fikri",
+    "EwA",
+    "Member",
+    46378.91733,
+    6,
+    7,
+    6,
+    5,
+    5,
+    3,
+    2
+   ],
+   [
+    "Tiara",
+    "EwA",
+    "Member",
+    46379.8635,
+    6,
+    7,
+    5,
+    4,
+    4,
+    2,
+    2
+   ],
+   [
+    "Zahra",
+    "EwA",
+    "Member",
+    46376.77464,
+    6,
+    7,
+    6,
+    3,
+    1,
+    0,
+    1
+   ],
+   [
+    "Daffa",
+    "ER",
+    "Lead",
+    46379.81036,
+    6,
+    7,
+    5,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Cantika",
+    "ER",
+    "Member",
+    46379.9288,
+    6,
+    7,
+    6,
+    6,
+    3,
+    1,
+    2
+   ],
+   [
+    "Ilham",
+    "ER",
+    "Member",
+    46379.91733,
+    6,
+    7,
+    6,
+    6,
+    4,
+    3,
+    1
+   ],
+   [
+    "Maya",
+    "ER",
+    "Member",
+    46375.82743,
+    6,
+    7,
+    5,
+    3,
+    1,
+    1,
+    0
+   ],
+   [
+    "Nabila",
+    "ER",
+    "Member",
+    46378.8635,
+    6,
+    7,
+    5,
+    4,
+    4,
+    3,
+    1
+   ],
+   [
+    "Rafi",
+    "ER",
+    "Member",
+    46379.77429,
+    6,
+    7,
+    5,
+    3,
+    1,
+    0,
+    1
+   ],
+   [
+    "Aldo",
+    "BD",
+    "Lead",
+    46379.81036,
+    6,
+    7,
+    5,
+    3,
+    3,
+    3,
+    0
+   ],
+   [
+    "Jihan",
+    "BD",
+    "Member",
+    46379.9288,
+    5,
+    7,
+    5,
+    5,
+    3,
+    1,
+    2
+   ],
+   [
+    "Krisna",
+    "BD",
+    "Member",
+    46379.77429,
+    5,
+    7,
+    4,
+    3,
+    1,
+    0,
+    1
+   ],
+   [
+    "Livia",
+    "BD",
+    "Member",
+    46375.82743,
+    5,
+    7,
+    4,
+    3,
+    1,
+    1,
+    0
+   ],
+   [
+    "Satria",
+    "BD",
+    "Member",
+    46379.91733,
+    6,
+    7,
+    6,
+    6,
+    4,
+    3,
+    1
+   ],
+   [
+    "Vania",
+    "BD",
+    "Member",
+    46378.8635,
+    6,
+    7,
+    5,
+    3,
+    4,
+    3,
+    1
+   ],
+   [
+    "Gilang",
+    "FGL",
+    "Lead",
+    46378.81036,
+    6,
+    7,
+    6,
+    5,
+    4,
+    4,
+    0
+   ],
+   [
+    "Clara",
+    "FGL",
+    "Member",
+    46375.9288,
+    4,
+    7,
+    5,
+    4,
+    2,
+    1,
+    1
+   ],
+   [
+    "Danu",
+    "FGL",
+    "Member",
+    46376.77429,
+    4,
+    7,
+    4,
+    3,
+    1,
+    1,
+    0
+   ],
+   [
+    "Fitri",
+    "FGL",
+    "Member",
+    46374.82743,
+    4,
+    7,
+    4,
+    2,
+    1,
+    1,
+    0
+   ],
+   [
+    "Karin",
+    "FGL",
+    "Member",
+    46378.8635,
+    5,
+    7,
+    5,
+    6,
+    5,
+    4,
+    1
+   ],
+   [
+    "Wahyu",
+    "FGL",
+    "Member",
+    46370.91733,
+    4,
+    7,
+    5,
+    5,
+    3,
+    2,
+    1
+   ],
+   [
+    "Arkan",
+    "TIM",
+    "Lead",
+    46378.81036,
+    6,
+    7,
+    7,
+    4,
+    3,
+    3,
+    0
+   ],
+   [
+    "Ayla",
+    "TIM",
+    "Member",
+    46378.9288,
+    6,
+    7,
+    6,
+    4,
+    4,
+    4,
+    0
+   ],
+   [
+    "Dinda",
+    "TIM",
+    "Member",
+    46379.8635,
+    6,
+    7,
+    5,
+    5,
+    5,
+    3,
+    2
+   ],
+   [
+    "Nisa",
+    "TIM",
+    "Member",
+    46376.77464,
+    6,
+    7,
+    6,
+    6,
+    3,
+    3,
+    0
+   ],
+   [
+    "Panji",
+    "TIM",
+    "Member",
+    46379.77429,
+    6,
+    7,
+    5,
+    5,
+    4,
+    3,
+    1
+   ],
+   [
+    "Rizal",
+    "TIM",
+    "Member",
+    46378.91733,
+    6,
+    7,
+    7,
+    6,
+    4,
+    4,
+    0
+   ]
+  ],
+  "_skills": [
+   [
+    "Function",
+    "Skill",
+    "Step",
+    "People",
+    "Started",
+    "Understand",
+    "Remember",
+    "Use",
+    "Proven",
+    "What holds it back"
+   ],
+   [
+    "oGV",
+    "Choose KPIs that measure output",
+    "",
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGV",
+    "Write an action step with a minimum output",
+    "",
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGV",
+    "Close the PDP loop with your team leader",
+    "",
+    7,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "oGV",
+    "Open a conversation with a student",
+    "Sign up",
+    7,
+    6,
+    6,
+    1,
+    3,
+    3,
+    "Forgetting"
+   ],
+   [
+    "oGV",
+    "End with one next step",
+    "Applied",
+    7,
+    6,
+    5,
+    3,
+    2,
+    2,
+    "Known, not used"
+   ],
+   [
+    "oGV",
+    "Explain the exchange route",
+    "",
+    7,
+    7,
+    6,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGV",
+    "Know when an exchange is approved",
+    "Approved",
+    7,
+    7,
+    2,
+    1,
+    1,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "oGV",
+    "Find the narrowest step",
+    "",
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGV",
+    "Turn a number into one decision",
+    "",
+    7,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "iGV",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "iGV",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "iGV",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "iGV",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "iGV",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    "Not about training"
+   ],
+   [
+    "iGV",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "iGV",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGTa/e",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGTa/e",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGTa/e",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "oGTa/e",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    2,
+    2,
+    2,
+    2,
+    "Needs an example"
+   ],
+   [
+    "oGTa/e",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    2,
+    2,
+    1,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "oGTa/e",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "oGTa/e",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    5,
+    3,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BM/OPS",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    6,
+    5,
+    1,
+    1,
+    "Known, not used"
+   ],
+   [
+    "BM/OPS",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    6,
+    5,
+    1,
+    1,
+    "Known, not used"
+   ],
+   [
+    "BM/OPS",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "BM/OPS",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BM/OPS",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    2,
+    2,
+    1,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "BM/OPS",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BM/OPS",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    5,
+    3,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "EwA",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    6,
+    5,
+    4,
+    1,
+    "Waiting for lead"
+   ],
+   [
+    "EwA",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "EwA",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    3,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "EwA",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    6,
+    5,
+    5,
+    0,
+    "Waiting for lead"
+   ],
+   [
+    "EwA",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    2,
+    1,
+    1,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "EwA",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "EwA",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "ER",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "ER",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "ER",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "ER",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "ER",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    2,
+    2,
+    1,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "ER",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "ER",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    5,
+    3,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BD",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BD",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BD",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "BD",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BD",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    2,
+    1,
+    1,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "BD",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    5,
+    3,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "BD",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    2,
+    3,
+    3,
+    2,
+    "Needs an example"
+   ],
+   [
+    "FGL",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "FGL",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "FGL",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    4,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "FGL",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "FGL",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    "Ready"
+   ],
+   [
+    "FGL",
+    "Find the narrowest step",
+    "",
+    6,
+    2,
+    2,
+    2,
+    1,
+    1,
+    "Not opened"
+   ],
+   [
+    "FGL",
+    "Turn a number into one decision",
+    "",
+    6,
+    2,
+    1,
+    2,
+    1,
+    1,
+    "Not opened"
+   ],
+   [
+    "TIM",
+    "Choose KPIs that measure output",
+    "",
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    "Ready"
+   ],
+   [
+    "TIM",
+    "Write an action step with a minimum output",
+    "",
+    6,
+    6,
+    6,
+    6,
+    5,
+    5,
+    "Ready"
+   ],
+   [
+    "TIM",
+    "Close the PDP loop with your team leader",
+    "",
+    6,
+    6,
+    5,
+    3,
+    0,
+    0,
+    "No field task"
+   ],
+   [
+    "TIM",
+    "Explain the exchange route",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ],
+   [
+    "TIM",
+    "Know when an exchange is approved",
+    "Approved",
+    6,
+    6,
+    3,
+    2,
+    2,
+    1,
+    "Lesson not clear"
+   ],
+   [
+    "TIM",
+    "Find the narrowest step",
+    "",
+    6,
+    6,
+    6,
+    5,
+    5,
+    5,
+    "Ready"
+   ],
+   [
+    "TIM",
+    "Turn a number into one decision",
+    "",
+    6,
+    6,
+    5,
+    4,
+    3,
+    2,
+    "Growing"
+   ]
+  ],
+  "inbox": [
+   [
+    "Id",
+    "Kind",
+    "From",
+    "About",
+    "What they wrote",
+    "Since"
+   ],
+   [
+    "f1c675b8-5f63-9d06-6c5e-d493fda3f31a",
+    "Proof",
+    "Amel, EwA",
+    "Check your three main KPIs",
+    "“Meetings attended” became “% of LoA created”.",
+    46373.91733
+   ],
+   [
+    "878a38ca-a897-ba00-fcb7-db2e97d7c616",
+    "Proof",
+    "Amel, EwA",
+    "Explain the route in two minutes",
+    "They asked who pays the flight. I checked and answered the same day.",
+    46373.91733
+   ],
+   [
+    "01fa5dfc-6239-b6d8-5f8a-c6e81041966a",
+    "Proof",
+    "Amel, EwA",
+    "Find your function's narrowest step",
+    "Applied to Accepted, 25%.",
+    46373.91733
+   ],
+   [
+    "dfb69814-a654-920a-63c8-09308d8baed0",
+    "Proof",
+    "Fikri, EwA",
+    "Explain the route in two minutes",
+    "They mixed up Finished and Completed. We drew the seven steps again.",
+    46374.8635
+   ],
+   [
+    "4338514d-95a8-ba43-bd9c-5a8b984fdd5d",
+    "Proof",
+    "Fikri, EwA",
+    "Check your three main KPIs",
+    "My third KPI is now “applicants who answered within a day”.",
+    46374.8635
+   ],
+   [
+    "1f8e149e-bafd-b7e1-e7fc-58983ed2c12e",
+    "Note",
+    "Someone in BD",
+    "From sign-up to completed, at 0:17",
+    "This part is not clear.",
+    46374.9288
+   ],
+   [
+    "0b0f3df7-2437-fc13-8599-355f8fbe8c66",
+    "Proof",
+    "Zahra, EwA",
+    "Explain the route in two minutes",
+    "They mixed up Finished and Completed. We drew the seven steps again.",
+    46375.77429
+   ],
+   [
+    "07b73118-7c1b-871f-fac1-3b6a41f74185",
+    "Proof",
+    "Bimo, EwA",
+    "Write one decision",
+    "Move the interview slots to the evening from Monday. Two more people came.",
+    46375.77429
+   ],
+   [
+    "fd762a6b-7e63-7c3f-70e0-34d28355945a",
+    "Proof",
+    "Tiara, EwA",
+    "Explain the route in two minutes",
+    "They asked what happens if the host says no. I showed the step before it.",
+    46375.81036
+   ],
+   [
+    "9ae71e07-91ef-9b3a-ba41-9ae0db0f8cd4",
+    "Proof",
+    "Tiara, EwA",
+    "Check your three main KPIs",
+    "I dropped two KPIs that only counted activity.",
+    46375.81036
+   ],
+   [
+    "5a93dc00-0d39-e452-79e0-610947d973c7",
+    "Note",
+    "Someone in EwA",
+    "From sign-up to completed, at 0:15",
+    "Accepted and Approved sound the same to me.",
+    46375.91733
+   ],
+   [
+    "ec4c451b-64a8-f099-0288-3b83033198ea",
+    "Proof",
+    "Rangga, EwA",
+    "Explain the route in two minutes",
+    "They asked who pays the flight. I checked and answered the same day.",
+    46376.75653
+   ],
+   [
+    "0cb1d517-a01a-707e-d749-10c8e55871c7",
+    "Note",
+    "Someone in FGL",
+    "Find the narrowest step, at 0:12",
+    "Why do we not compare with last year?",
+    46376.88126
+   ],
+   [
+    "f262585c-0ba3-1aa4-c8ce-78b5b76c2645",
+    "Proof",
+    "Amel, EwA",
+    "Write this month's action step",
+    "Call 10 applicants, because they went quiet, until 3 of them book an interview.",
+    46376.9288
+   ],
+   [
+    "e890d87d-8f5e-0d5b-4ab1-78f10c713e16",
+    "Proof",
+    "Panji, TIM",
+    "Write one decision",
+    "Move the interview slots to the evening from Monday. Two more people came.",
+    46377.77429
+   ],
+   [
+    "b25b4269-4b70-d675-c943-1f70f262f2b3",
+    "Proof",
+    "Yoga, oGV",
+    "Write one decision",
+    "Move the interview slots to the evening from Monday. Two more people came.",
+    46377.77429
+   ],
+   [
+    "1e120f34-5aa6-8cbf-7a73-08e1b0ac7ed0",
+    "Proof",
+    "Bayu, iGV",
+    "Write one decision",
+    "Move the interview slots to the evening from Monday. Two more people came.",
+    46377.77429
+   ],
+   [
+    "25dee374-21b7-2b7e-9c1a-99f069253e9a",
+    "Proof",
+    "Tegar, oGTa/e",
+    "Write one decision",
+    "Move the interview slots to the evening from Monday. Two more people came.",
+    46377.77429
+   ],
+   [
+    "38e14bda-8c1d-8290-e70c-4bcba0694b4b",
+    "Proof",
+    "Evan, BM/OPS",
+    "Write one decision",
+    "Move the interview slots to the evening from Monday. Two more people came.",
+    46377.77429
+   ],
+   [
+    "42a09298-52a2-f266-95c2-bc46c5b2c129",
+    "Proof",
+    "Rafi, ER",
+    "Write one decision",
+    "Call the 12 quiet applicants by Friday. Five answered.",
+    46377.77429
+   ],
+   [
+    "b7dbce3e-fc09-371c-33da-567213978c2d",
+    "Proof",
+    "Krisna, BD",
+    "Write one decision",
+    "Call the 12 quiet applicants by Friday. Five answered.",
+    46377.77429
+   ],
+   [
+    "4929ff32-818d-fafb-dcb7-4dc7e801a4c9",
+    "Note",
+    "Someone in oGTa/e",
+    "From sign-up to completed, at 0:16",
+    "Our program has one more interview. Where does it fit?",
+    46377.81036
+   ],
+   [
+    "a90984a1-a8e0-95ed-fac5-e83a04e4db24",
+    "Proof",
+    "Dinda, TIM",
+    "Check one exchange with your team lead",
+    "The fee was not paid. The parents wanted to read the contract first.",
+    46377.8635
+   ],
+   [
+    "d396c8be-da86-adf2-47a0-309cad998ac0",
+    "Proof",
+    "Rendy, oGTa/e",
+    "Check your three main KPIs",
+    "My third KPI is now “applicants who answered within a day”.",
+    46377.8635
+   ],
+   [
+    "ff7e32a1-f4f5-1fe9-24d1-cd6d3d33167e",
+    "Proof",
+    "Wahyu, FGL",
+    "Check your three main KPIs",
+    "My third KPI is now “applicants who answered within a day”.",
+    46377.8635
+   ],
+   [
+    "833dbce9-18ac-650a-fec1-c5815123682b",
+    "Proof",
+    "Farrel, oGV",
+    "Check your three main KPIs",
+    "My third KPI is now “applicants who answered within a day”.",
+    46377.8635
+   ],
+   [
+    "4854ac96-7f6f-96b1-8ac6-ac6edbb12cd4",
+    "Proof",
+    "Ilham, ER",
+    "Check your three main KPIs",
+    "I dropped two KPIs that only counted activity.",
+    46377.8635
+   ],
+   [
+    "fbf5cdaa-95cd-5d8b-0852-b3a97a316e24",
+    "Proof",
+    "Satria, BD",
+    "Check your three main KPIs",
+    "I dropped two KPIs that only counted activity.",
+    46377.8635
+   ],
+   [
+    "65171845-a91c-7806-244b-553ace48ea92",
+    "Proof",
+    "Galih, iGV",
+    "Check your three main KPIs",
+    "My third KPI is now “applicants who answered within a day”.",
+    46377.8635
+   ],
+   [
+    "ca45222a-0e5b-c278-b3f5-d80a891bb7e7",
+    "Note",
+    "Someone in oGTa/e",
+    "From sign-up to completed, at 0:18",
+    "This part is not clear.",
+    46377.8635
+   ],
+   [
+    "37fdff77-5a23-05e5-14ac-e833c0d5edb8",
+    "Note",
+    "Someone in oGV",
+    "From sign-up to completed, at 0:17",
+    "Is the fee paid before or after the contract is signed?",
+    46378.75653
+   ],
+   [
+    "d1163b07-e3c1-9fc5-085f-e751dff896af",
+    "Proof",
+    "Intan, iGV",
+    "Explain the route in two minutes",
+    "They asked what happens if the host says no. I showed the step before it.",
+    46378.81036
+   ],
+   [
+    "c3e7e8fb-9744-55aa-7756-aa2388d09fbd",
+    "Proof",
+    "Nabila, ER",
+    "Explain the route in two minutes",
+    "They asked who pays the flight. I checked and answered the same day.",
+    46378.81036
+   ],
+   [
+    "6add4cc8-ac2a-2f01-8606-57ff36364570",
+    "Proof",
+    "Vania, BD",
+    "Explain the route in two minutes",
+    "They asked who pays the flight. I checked and answered the same day.",
+    46378.81036
+   ],
+   [
+    "6d37605d-982f-7da0-c276-e4f424f6bd28",
+    "Proof",
+    "Karin, FGL",
+    "Explain the route in two minutes",
+    "They asked what happens if the host says no. I showed the step before it.",
+    46378.81036
+   ],
+   [
+    "7ce9449d-23fe-7778-6e93-5a1f502c4d5c",
+    "Proof",
+    "Dinda, TIM",
+    "Explain the route in two minutes",
+    "They asked what happens if the host says no. I showed the step before it.",
+    46378.81036
+   ],
+   [
+    "099e3cdd-c00a-a676-b610-ba83c8e289a9",
+    "Proof",
+    "Nadia, oGV",
+    "Explain the route in two minutes",
+    "They asked what happens if the host says no. I showed the step before it.",
+    46378.81036
+   ],
+   [
+    "063840a4-c238-8dd0-9598-d58f9e029067",
+    "Proof",
+    "Shafa, BM/OPS",
+    "Explain the route in two minutes",
+    "They asked what happens if the host says no. I showed the step before it.",
+    46378.81036
+   ],
+   [
+    "bb3b44a0-9bf6-fea0-5634-bdfac5549655",
+    "Proof",
+    "Alisha, oGTa/e",
+    "Write this month's action step",
+    "Call 10 applicants, because they went quiet, until 3 of them book an interview.",
+    46378.9288
+   ],
+   [
+    "a752aa9c-9c6c-a04f-f360-91d6f9321fd6",
+    "Proof",
+    "Cantika, ER",
+    "Write this month's action step",
+    "Post 4 stories, because questions repeat, until 20 people open the link.",
+    46378.9288
+   ],
+   [
+    "872442c6-66aa-9922-3dea-bee094b2d648",
+    "Proof",
+    "Jihan, BD",
+    "Write this month's action step",
+    "Post 4 stories, because questions repeat, until 20 people open the link.",
+    46378.9288
+   ],
+   [
+    "f1c4a770-ceb8-0463-9f57-d972a3ea6828",
+    "Proof",
+    "Clara, FGL",
+    "Write this month's action step",
+    "Call 10 applicants, because they went quiet, until 3 of them book an interview.",
+    46378.9288
+   ],
+   [
+    "71ccc680-0972-436c-498b-3ab32ae85415",
+    "Proof",
+    "Keisha, oGV",
+    "Write this month's action step",
+    "Call 10 applicants, because they went quiet, until 3 of them book an interview.",
+    46378.9288
+   ],
+   [
+    "a485a256-919c-bece-248d-0b394b4b1fef",
+    "Proof",
+    "Meisya, iGV",
+    "Write this month's action step",
+    "Call 10 applicants, because they went quiet, until 3 of them book an interview.",
+    46378.9288
+   ],
+   [
+    "f9ca10e3-757e-0fde-3a99-326448223e62",
+    "Proof",
+    "Cantika, ER",
+    "Find your function's narrowest step",
+    "Sign up to Applied, 31%. I expected another one.",
+    46379.91733
+   ],
+   [
+    "84e7befe-85d3-0500-0efa-11e0a9cd20e1",
+    "Proof",
+    "Keisha, oGV",
+    "Find your function's narrowest step",
+    "Applied to Accepted, 25%.",
+    46379.91733
+   ],
+   [
+    "981bd29f-05f6-305f-182e-521325e94a12",
+    "Proof",
+    "Meisya, iGV",
+    "Find your function's narrowest step",
+    "Applied to Accepted, 25%.",
+    46379.91733
+   ],
+   [
+    "a431870a-2c2b-3d60-e8f9-f0ec1e865bcf",
+    "Proof",
+    "Alisha, oGTa/e",
+    "Find your function's narrowest step",
+    "Applied to Accepted, 25%.",
+    46379.91733
+   ],
+   [
+    "f4dfd721-e5b7-c771-2941-fad5d00e1c6b",
+    "Proof",
+    "Kirana, BM/OPS",
+    "Find your function's narrowest step",
+    "Applied to Accepted, 25%.",
+    46379.91733
+   ],
+   [
+    "96d70573-d2fc-6d67-bee7-c351e5950a6c",
+    "Proof",
+    "Jihan, BD",
+    "Find your function's narrowest step",
+    "Sign up to Applied, 31%. I expected another one.",
+    46379.91733
+   ]
+  ],
+  "results": {
+   "month": "2026-12-01",
+   "rows": [
+    [
+     "Function",
+     "Step",
+     "Plan",
+     "Done",
+     "Function id",
+     "Step id"
+    ],
+    [
+     "oGV",
+     "Sign up",
+     120,
+     134,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "oGV",
+     "Applied",
+     60,
+     41,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "oGV",
+     "Accepted",
+     24,
+     15,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "oGV",
+     "Approved",
+     14,
+     6,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "oGV",
+     "Realized",
+     0,
+     0,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "oGV",
+     "Finished",
+     0,
+     0,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "oGV",
+     "Completed",
+     0,
+     0,
+     "1b7b0abd-01ce-a524-5707-7050d7cf77c8",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "iGV",
+     "Sign up",
+     150,
+     162,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "iGV",
+     "Applied",
+     80,
+     84,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "iGV",
+     "Accepted",
+     36,
+     31,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "iGV",
+     "Approved",
+     20,
+     9,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "iGV",
+     "Realized",
+     8,
+     7,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "iGV",
+     "Finished",
+     0,
+     0,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "iGV",
+     "Completed",
+     0,
+     0,
+     "779e70fa-5387-827b-6efc-5bf96def9469",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "oGTa/e",
+     "Sign up",
+     30,
+     22,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "oGTa/e",
+     "Applied",
+     12,
+     8,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "oGTa/e",
+     "Accepted",
+     4,
+     2,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "oGTa/e",
+     "Approved",
+     1,
+     1,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "oGTa/e",
+     "Realized",
+     0,
+     0,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "oGTa/e",
+     "Finished",
+     0,
+     0,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "oGTa/e",
+     "Completed",
+     0,
+     0,
+     "2142f4cb-3343-a871-9bb2-22be3714b8d6",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "BM/OPS",
+     "Sign up",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "BM/OPS",
+     "Applied",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "BM/OPS",
+     "Accepted",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "BM/OPS",
+     "Approved",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "BM/OPS",
+     "Realized",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "BM/OPS",
+     "Finished",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "BM/OPS",
+     "Completed",
+     0,
+     0,
+     "0ff05e1c-61a3-87f4-525a-016138773dae",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "EwA",
+     "Sign up",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "EwA",
+     "Applied",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "EwA",
+     "Accepted",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "EwA",
+     "Approved",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "EwA",
+     "Realized",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "EwA",
+     "Finished",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "EwA",
+     "Completed",
+     0,
+     0,
+     "56ee05c8-1208-2469-ead0-b7d0599215c0",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "ER",
+     "Sign up",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "ER",
+     "Applied",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "ER",
+     "Accepted",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "ER",
+     "Approved",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "ER",
+     "Realized",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "ER",
+     "Finished",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "ER",
+     "Completed",
+     0,
+     0,
+     "a67581d5-dac1-f780-c4e6-49d8730853e9",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "BD",
+     "Sign up",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "BD",
+     "Applied",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "BD",
+     "Accepted",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "BD",
+     "Approved",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "BD",
+     "Realized",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "BD",
+     "Finished",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "BD",
+     "Completed",
+     0,
+     0,
+     "6f4c901d-52ed-1b15-a6cb-f55d011065ee",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "FGL",
+     "Sign up",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "FGL",
+     "Applied",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "FGL",
+     "Accepted",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "FGL",
+     "Approved",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "FGL",
+     "Realized",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "FGL",
+     "Finished",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "FGL",
+     "Completed",
+     0,
+     0,
+     "8f7de169-df87-9cf6-7947-eed36b4e269c",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ],
+    [
+     "TIM",
+     "Sign up",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "94d00da5-c434-4dcb-dcb6-c4cce82ca6b6"
+    ],
+    [
+     "TIM",
+     "Applied",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "96b98eca-957a-3bdf-e734-d5f4cbfdedf0"
+    ],
+    [
+     "TIM",
+     "Accepted",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "95a37c33-00db-40f9-165e-31f3c20c536d"
+    ],
+    [
+     "TIM",
+     "Approved",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "1521a3be-ea8e-9171-9667-004d40990f1d"
+    ],
+    [
+     "TIM",
+     "Realized",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "331b42c1-4939-4c81-3134-759b83328cf2"
+    ],
+    [
+     "TIM",
+     "Finished",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "9bea4406-5a9c-042b-74a1-4cd028844a5b"
+    ],
+    [
+     "TIM",
+     "Completed",
+     0,
+     0,
+     "0881b54a-28f2-1ce4-2957-724e4e0bbeac",
+     "adf10e83-633a-2001-b43b-3ffbee216736"
+    ]
+   ],
+   "steps": 7
+  }
+ }
+}

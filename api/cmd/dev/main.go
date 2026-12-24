@@ -42,7 +42,7 @@ func main() {
 	if port == "" {
 		port = "8080"
 	}
-	server := &http.Server{Addr: ":" + port, Handler: app.New(db, app.Options{OwnerCode: "owner", WebDir: os.Getenv("WEB_DIR")}).Handler()}
+	server := &http.Server{Addr: ":" + port, Handler: app.New(db, app.Options{OwnerCode: "owner", WebDir: os.Getenv("WEB_DIR"), Scripts: os.Getenv("SCRIPT_HOST")}).Handler()}
 	go func() {
 		<-ctx.Done()
 		server.Close()
