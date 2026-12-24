@@ -21,7 +21,7 @@ import { Nothing } from "@/components/states"
 import { Button } from "@/components/ui/button"
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
 import { insightQuery, leafOrder, type Decision, type Finding, type Leaf, type Overview as Facts } from "@/lib/api"
-import { count, day, percent } from "@/lib/format"
+import { day, percent } from "@/lib/format"
 import { useMe } from "@/lib/me"
 
 const sameThing = (finding: Finding, decision: Decision) =>
@@ -180,13 +180,18 @@ function Tile({ to, icon, value, label, urgent }: { to: string; icon: ReactNode;
   return (
     <Link
       to={to}
-      className="flex items-center gap-3.5 rounded-2xl bg-card p-4 shadow-sm ring-1 ring-foreground/6 transition-[box-shadow,scale] duration-200 ease-out outline-none hover:ring-ring focus-visible:ring-3 focus-visible:ring-ring active:scale-98"
+      className="flex items-center gap-3.5 rounded-2xl bg-card p-4 shadow-sm ring-1 ring-foreground/6 transition-[box-shadow,scale] duration-200 ease-out outline-none hover:ring-ring focus-visible:ring-3 focus-visible:ring-ring active:scale-98 lg:max-[88rem]:gap-2.5 lg:max-[88rem]:p-3"
     >
-      <span className={cn("grid size-12 shrink-0 place-items-center rounded-full", urgent ? "bg-wait-soft text-wait" : "bg-accent text-primary")}>
+      <span
+        className={cn(
+          "grid size-12 shrink-0 place-items-center rounded-full lg:max-[88rem]:size-10",
+          urgent ? "bg-wait-soft text-wait" : "bg-accent text-primary"
+        )}
+      >
         {icon}
       </span>
       <span className="min-w-0">
-        <span className="block font-heading text-2xl leading-none font-extrabold tabular-nums">{value}</span>
+        <span className="block font-heading text-2xl leading-none font-extrabold whitespace-nowrap tabular-nums">{value}</span>
         <span className="line-clamp-2 pt-1 text-sm leading-tight font-bold text-muted-foreground">{label}</span>
       </span>
     </Link>
@@ -239,7 +244,17 @@ function Now({ facts, onOpen }: { facts: Facts; onOpen: (id: CellId) => void }) 
           <Tile
             to="/admin/calendar"
             icon={<CalendarIcon />}
-            value={next ? (next.days <= 0 ? "Now" : count(next.days, "day")) : "0"}
+            value={
+              next && next.days > 0 ? (
+                <>
+                  {next.days} <span className="text-base text-muted-foreground">{next.days === 1 ? "day" : "days"}</span>
+                </>
+              ) : next ? (
+                "Now"
+              ) : (
+                "0"
+              )
+            }
             label={next?.title ?? "Events"}
           />
         </div>
