@@ -46,6 +46,18 @@ test("one link opens the module: the video stops, explains a wrong answer and sa
   expect(line).toContain(",88,")
 })
 
+test("the video shows its length even when it is ready before the page", async ({ page }) => {
+  // On a real network the page comes a moment later than the video. The length was lost in 4 of 10 visits.
+  await page.route(/\/api\/|assets\/.*\.js/, async (route) => {
+    await new Promise((done) => setTimeout(done, 40 + Math.random() * 220))
+    await route.continue()
+  })
+  for (let n = 0; n < 8; n++) {
+    await page.goto("/module")
+    await expect(page.getByText(/\/ 0:19/)).toBeVisible()
+  }
+})
+
 test("a card marked not yet comes back, and answers wait while the phone is offline", async ({ page, context }) => {
   await openSample(page, "Open as a member")
   await page.goto("/learn/cards")

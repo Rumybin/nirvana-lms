@@ -1,6 +1,6 @@
 import { cn } from "cn"
 import { CaptionsIcon, CaptionsOffIcon, MaximizeIcon, PauseIcon, PlayIcon, RotateCcwIcon } from "lucide-react"
-import { useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from "react"
+import { useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react"
 
 import { clock } from "@/lib/format"
 import { youtubeId } from "@/lib/media"
@@ -65,6 +65,12 @@ function FilePlayer({ ref, src, poster, captions, startAt, stops, onTime, onEnd,
     },
   }))
 
+  // React creates the element before it listens to it. A cached video would be ready too early,
+  // and its length and the place to resume would be lost. So the address is set after that.
+  useLayoutEffect(() => {
+    if (videoRef.current) videoRef.current.src = src
+  }, [src])
+
   useEffect(() => {
     setCaptions(videoRef.current, showCaptions)
   }, [showCaptions, duration])
@@ -92,7 +98,6 @@ function FilePlayer({ ref, src, poster, captions, startAt, stops, onTime, onEnd,
       <div className="relative">
         <video
           ref={videoRef}
-          src={src}
           poster={poster || undefined}
           playsInline
           preload="metadata"
