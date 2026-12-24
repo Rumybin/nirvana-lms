@@ -134,6 +134,21 @@ func (a *App) connectSheet(w http.ResponseWriter, r *http.Request) error {
 	if err != nil {
 		return err
 	}
+	return a.linkSheet(w, r, script)
+}
+
+// resendSheet links the same script once more. The sheet gets every number again, and the site
+// learns the name of the sheet, which may have changed.
+func (a *App) resendSheet(w http.ResponseWriter, r *http.Request) error {
+	var script string
+	if err := a.db.QueryRow(r.Context(), `select script_url from lms.sheets where workspace_id = $1 and linked_at is not null`, who(r).Workspace).
+		Scan(&script); err != nil {
+		return err
+	}
+	return a.linkSheet(w, r, script)
+}
+
+func (a *App) linkSheet(w http.ResponseWriter, r *http.Request, script string) error {
 	v := who(r)
 	if !a.limits.allow("sheet/"+v.Workspace, 30, time.Hour) {
 		return problem{http.StatusTooManyRequests, "Too many tries. Wait an hour."}
@@ -215,18 +230,6 @@ func (a *App) disconnectSheet(w http.ResponseWriter, r *http.Request) error {
 	}
 	a.callScript(ctx, script, scriptCall{Do: "forget", Key: key})
 	return send(w, http.StatusOK, map[string]bool{"linked": false})
-}
-
-// resendSheet sends everything again, for a sheet that lost something.
-func (a *App) resendSheet(w http.ResponseWriter, r *http.Request) error {
-	workspace := who(r).Workspace
-	if _, err := a.db.Exec(r.Context(), `update lms.sheets set parts = '{}' where workspace_id = $1`, workspace); err != nil {
-		return err
-	}
-	if err := a.updateSheet(r.Context(), workspace); err != nil {
-		return err
-	}
-	return a.sheet(w, r)
 }
 
 // pushSheet is what a browser calls after it changed something. The person has their answer by

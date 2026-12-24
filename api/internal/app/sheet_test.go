@@ -386,12 +386,18 @@ func TestSheetTroubleIsShownAndHeals(t *testing.T) {
 	if admin.get("/api/admin/sheet")["error"] != "The sheet is busy." {
 		t.Fatal("the admin should see what went wrong")
 	}
-	script.reply = nil
+	script.reply = func(scriptCall) string {
+		return `{"ok":true,"sheet":"https://docs.google.com/spreadsheets/d/renamed/edit","title":"A new name"}`
+	}
 	admin.call("POST", "/api/admin/sheet/resend", object{}, 200)
-	healed := script.last(t)
-	if len(healed.Parts) != 8 || admin.get("/api/admin/sheet")["error"] != "" {
+	healed, now := script.last(t), admin.get("/api/admin/sheet")
+	if len(healed.Parts) != 8 || now["error"] != "" {
 		t.Fatalf("everything should be sent again: %d parts", len(healed.Parts))
 	}
+	if now["title"] != "A new name" {
+		t.Fatalf("the site should learn the new name of the sheet: %v", now["title"])
+	}
+	open(t).call("POST", "/api/admin/sheet/resend", object{}, 404)
 }
 
 func TestSheetMovesToANewScript(t *testing.T) {
